@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e0d4bd">
+<title>GUIDE FORMAT</title>
+<style>
+  :root{
+    --bg:#e0d4bd;--panel:#ece2cf;--panel-2:#e6dac2;--inner:#f4ecdc;
+    --ink:#3b3327;--ink-soft:#7d6f58;--line:#cbbda1;--line-2:#d3c6ab;
+    --accent:#8a6f4a;--danger:#8b4a3a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.45;min-height:100vh;padding-bottom:60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:20000;
+    opacity:.30;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    background-repeat:repeat;
+  }
+  .wrap{max-width:540px;margin:0 auto;padding:0 14px;}
+  header{padding:26px 0 14px;text-align:center;}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:24px;letter-spacing:.24em;margin:0;font-weight:700;text-transform:uppercase;}
+  .sub{margin:7px 0 0;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-soft);}
+  button{
+    font-family:inherit;font-size:11.5px;letter-spacing:.10em;text-transform:uppercase;
+    border:1px solid #b9a887;background:#f0e7d5;color:#4a3f2e;
+    padding:10px 12px;border-radius:9px;cursor:pointer;font-weight:700;
+    transition:transform .08s ease, background .12s ease;
+    -webkit-user-select:none;user-select:none;
+  }
+  button:active{transform:translateY(1px);background:#e2d5bd;}
+  button.danger{color:var(--danger);border-color:#cfa896;}
+  button.ghost{background:transparent;}
+  .btn-xs{font-size:10px;padding:6px 9px;border-radius:7px;letter-spacing:.06em;}
+  .export-bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;}
+  .export-bar button{background:#e9ddc5;font-size:10.5px;padding:11px 4px;letter-spacing:.06em;}
+  .export-bar button.primary{background:#d9c8a6;border-color:#a89168;color:#3b3222;}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 2px 8px rgba(90,70,40,.07);
+  }
+  .sec-title{
+    font-family:Georgia,serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:#5a4c37;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  }
+  .sec-sub{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:700;margin:16px 0 8px;padding-top:12px;border-top:1px dashed var(--line);
+  }
+  label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:5px;font-weight:700;}
+  input,select,textarea{
+    width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+    background:#f6efe2;border:1px solid #c9bba0;border-radius:9px;padding:10px 11px;
+    outline:none;-webkit-appearance:none;appearance:none;
+  }
+  input:focus,select:focus,textarea:focus{border-color:#a08a63;background-color:#fbf6ea;}
+  input[readonly]{background:#e6dbc6;color:#6b6151;}
+  textarea{resize:vertical;min-height:88px;line-height:1.5;}
+  select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237d6f58' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;
+  }
+  .field{margin-bottom:10px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .hint{font-size:11px;color:#8a7a60;margin-top:5px;min-height:14px;letter-spacing:.02em;}
+  .charcard{background:var(--inner);border:1px solid var(--line-2);border-radius:11px;padding:11px;margin-bottom:10px;}
+  .charcard-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);}
+  .chapter{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 2px 8px rgba(90,70,40,.07);
+  }
+  .chapter.is-done{border-color:#b5a37f;background:#e9dfcb;}
+  .chapter-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:var(--panel-2);border-bottom:1px solid var(--line);}
+  .chapter.is-done .chapter-head{background:#dfd2b8;}
+  .chapter-label{font-family:Georgia,serif;font-size:12.5px;letter-spacing:.14em;font-weight:700;color:#5a4c37;text-transform:uppercase;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .badge{font-family:-apple-system,sans-serif;font-size:9px;letter-spacing:.12em;background:#a89168;color:#f7f0e2;padding:3px 7px;border-radius:20px;font-weight:700;}
+  .ch-actions{display:flex;gap:6px;flex:none;}
+  .chapter-body{padding:12px;}
+  .scene{background:var(--inner);border:1px solid var(--line-2);border-radius:11px;padding:11px;margin-bottom:10px;}
+  .scene-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px;}
+  .scene-num{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);}
+  .scene-btns{display:flex;gap:6px;flex:none;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
+  .add-chapter{
+    width:100%;padding:15px;border-radius:14px;background:#d9c8a6;border:1px dashed #a89168;color:#3b3222;
+    font-size:12px;letter-spacing:.18em;margin-bottom:22px;
+  }
+  .empty{text-align:center;font-size:12px;letter-spacing:.08em;color:var(--ink-soft);padding:22px 12px;border:1px dashed var(--line);border-radius:12px;margin-bottom:14px;}
+  .modal{position:fixed;inset:0;background:rgba(45,38,28,.58);display:none;z-index:15000;padding:14px;align-items:center;justify-content:center;}
+  .modal.open{display:flex;}
+  .modal-inner{background:#efe6d4;border:1px solid #b9a887;border-radius:16px;width:100%;max-width:540px;max-height:88vh;display:flex;flex-direction:column;padding:14px;box-shadow:0 12px 40px rgba(40,30,15,.4);}
+  .modal-title{font-family:Georgia,serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#5a4c37;margin:0 0 10px;font-weight:700;}
+  .modal textarea{flex:1;min-height:240px;max-height:55vh;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.55;white-space:pre;overflow:auto;background:#f9f4e8;}
+  .modal-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#3b3327;color:#f3ead9;padding:10px 18px;border-radius:30px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;opacity:0;pointer-events:none;transition:.22s ease;z-index:19000;}
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Guide Format</h1>
+    <p class="sub">Story Guide</p>
+  </header>
+
+  <div class="export-bar">
+    <button class="primary" data-export="all">Export All</button>
+    <button data-export="1">Export 1</button>
+    <button data-export="2">Export 2</button>
+  </div>
+
+  <section class="card">
+    <h2 class="sec-title"><span>Export 1 — Story</span></h2>
+    <div class="field"><label>Title</label><input id="f-title" data-bind="info.title" placeholder="Story title"></div>
+    <div class="grid2">
+      <div class="field"><label>Genre</label><input id="f-genre" data-bind="info.genre" placeholder="Fantasy"></div>
+      <div class="field"><label>Year</label><input id="f-year" data-bind="info.year" placeholder="2027" inputmode="numeric"></div>
+    </div>
+    <div class="field"><label>Synopsis</label><textarea id="f-synopsis" data-bind="info.synopsis" placeholder="What is the story about…"></textarea></div>
+
+    <div class="sec-sub"><span>Main Character</span><button class="btn-xs" id="add-main">+ Add</button></div>
+    <div id="mainList"></div>
+    <div class="sec-sub"><span>Supporting Characters</span><button class="btn-xs" id="add-support">+ Add</button></div>
+    <div id="supportList"></div>
+  </section>
+
+  <section class="card" style="padding-bottom:6px;">
+    <h2 class="sec-title" style="margin-bottom:4px;"><span>Export 2 — Chapters</span></h2>
+  </section>
+
+  <div id="chapters"></div>
+  <button class="add-chapter" id="add-chapter">+ Add Chapter</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <p class="modal-title" id="modalTitle">Export</p>
+    <textarea id="modalText" readonly spellcheck="false"></textarea>
+    <div class="modal-btns">
+      <button id="modalCopy">Copy</button>
+      <button id="modalDownload">Download</button>
+      <button id="modalClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   US STATES + CITIES (expanded)
+   ============================================================ */
+const US = {
+"Alabama":"Birmingham|Montgomery|Mobile|Huntsville|Tuscaloosa|Hoover|Dothan|Auburn|Decatur|Madison|Florence|Gadsden|Vestavia Hills|Phenix City|Prattville|Homewood|Bessemer|Alabaster|Opelika|Enterprise|Athens|Anniston|Daphne|Fairhope|Foley|Gulf Shores|Orange Beach|Troy|Ozark|Selma|Demopolis|Talladega|Sylacauga|Alexander City|Cullman|Jasper|Pell City|Trussville|Helena|Chelsea|Calera|Moody|Leeds|Irondale|Mountain Brook|Gardendale|Fultondale|Hueytown|Pleasant Grove|Saraland|Spanish Fort|Bay Minette|Monroeville|Brewton|Andalusia|Opp|Eufaula|Tuskegee|Tuscumbia|Sheffield|Muscle Shoals|Russellville|Winfield|Hamilton|Haleyville|Oneonta|Fort Payne|Scottsboro|Albertville|Boaz|Arab|Guntersville|Attalla|Clanton|Greenville|Evergreen|Jackson|Thomasville|Camden|Linden|Marion|Uniontown|Livingston|York|Aliceville|Ashland|Roanoke|Wedowee|Dadeville|Tallassee|Wetumpka|Millbrook|Elmore|Centre|Rainsville|Hanceville|Warrior|Pinson|Clay|Argo|Springville|Odenville|Margaret|Ashville|Cleveland|Blountsville|Snead|Susan Moore|Holly Pond|Good Hope",
+"Alaska":"Anchorage|Fairbanks|Juneau|Sitka|Ketchikan|Wasilla|Kenai|Kodiak|Bethel|Palmer|Homer|Soldotna|Unalaska|Nome|Valdez|Utqiagvik|Cordova|Seward|Wrangell|Petersburg|North Pole|Eagle River|Chugiak|Girdwood|Sterling|Nikiski|Kalifornsky|Prudhoe Bay|Kotzebue|Dillingham|Haines|Skagway|Craig|Metlakatla|Tok|Glennallen|Delta Junction|Healy|Nenana|Galena|Fort Yukon|Hooper Bay|Emmonak|Chevak|King Salmon|Sand Point|Cold Bay|Akutan|Adak|Klawock|Hydaburg|Hoonah|Gustavus|Pelican|Yakutat|Copper Center|Eagle|Chicken|Talkeetna|Willow|Houston|Big Lake|Point MacKenzie|Sutton|Chickaloon|Glacier View",
+"Arizona":"Phoenix|Tucson|Mesa|Chandler|Scottsdale|Glendale|Gilbert|Tempe|Peoria|Surprise|Yuma|Avondale|Flagstaff|Goodyear|Lake Havasu City|Buckeye|Casa Grande|Sierra Vista|Prescott|Maricopa|Apache Junction|Queen Creek|Bullhead City|El Mirage|Prescott Valley|Fountain Hills|San Luis|Eloy|Florence|Coolidge|Globe|Safford|Douglas|Nogales|Bisbee|Willcox|Benson|Sedona|Cottonwood|Camp Verde|Show Low|Winslow|Holbrook|Payson|Kingman|Parker|Page|Tuba City|Window Rock|Chinle|Kayenta|Clifton|Morenci|Tombstone|Wickenburg|Anthem|Paradise Valley|Litchfield Park|Tolleson|Youngtown|Sun City|Sun City West|Cave Creek|Carefree|Chino Valley|Dewey",
+"Arkansas":"Little Rock|Fort Smith|Fayetteville|Springdale|Jonesboro|North Little Rock|Conway|Rogers|Hot Springs|Bentonville|Pine Bluff|Benton|Texarkana|Sherwood|Jacksonville|Bella Vista|Cabot|Van Buren|Searcy|El Dorado|Maumelle|Russellville|Paragould|West Memphis|Harrison|Mountain Home|Marion|Blytheville|Forrest City|Hope|Magnolia|Camden|Arkadelphia|Monticello|Stuttgart|Wynne|Batesville|Siloam Springs|Malvern|Clarksville|Greenwood|Osceola|Trumann|Heber Springs|Mena|De Queen|Newport|Pocahontas|Warren|Nashville|Dardanelle|Morrilton|Ozark|Booneville|Berryville|Eureka Springs|Huntsville|Prairie Grove|Farmington|Gravette|Centerton|Pea Ridge|Gentry|Beebe|Vilonia|Greenbrier|Mayflower|White Hall|Star City|Dumas|McGehee|Crossett|Hamburg|Lake Village|Ashdown|Lonoke",
+"California":"Los Angeles|San Diego|San Jose|San Francisco|Fresno|Sacramento|Long Beach|Oakland|Bakersfield|Anaheim|Santa Ana|Riverside|Stockton|Irvine|Chula Vista|Fremont|San Bernardino|Modesto|Oxnard|Fontana|Moreno Valley|Huntington Beach|Glendale|Santa Clarita|Santa Rosa|Oceanside|Rancho Cucamonga|Garden Grove|Lancaster|Salinas|Palmdale|Corona|Hayward|Pomona|Escondido|Sunnyvale|Torrance|Pasadena|Orange|Fullerton|Thousand Oaks|Visalia|Simi Valley|Concord|Roseville|Santa Clara|Vallejo|Victorville|El Monte|Berkeley|Downey|Costa Mesa|Inglewood|Carlsbad|Ventura|Fairfield|West Covina|Murrieta|Richmond|Norwalk|Antioch|Temecula|Burbank|Daly City|Rialto|Santa Maria|El Cajon|San Mateo|Clovis|Compton|Jurupa Valley|Vista|South Gate|Mission Viejo|Vacaville|Carson|Hesperia|Redding|Santa Monica|Westminster|Santa Barbara|Chico|Newport Beach|San Leandro|San Ramon|Tracy|Citrus Heights|Livermore|Alhambra|Napa|Lakewood|Manteca|Pleasanton|Folsom|Redwood City|Yuba City|Pittsburg|Turlock|Madera|Lodi|Santa Cruz|Davis|Palo Alto|Upland|Rocklin|Merced|Tulare|Redlands|Cupertino|Mountain View|Brentwood|Camarillo|Petaluma|Chino|Chino Hills|Walnut Creek|Yorba Linda|Union City|San Marcos|Encinitas|Hollister|Watsonville|Gilroy|Porterville|Hanford|Delano|Coachella|Indio|Palm Springs|Palm Desert|Rancho Mirage|Apple Valley|Barstow|Twentynine Palms|Blythe|Needles|Susanville|Oroville|Paradise|Eureka|Arcata|Ukiah|Clearlake|Lakeport|Healdsburg|Novato|San Rafael|Mill Valley|Larkspur|San Anselmo|Corte Madera|Sausalito|Tiburon|Monterey|Carmel-by-the-Sea|Pacific Grove|Seaside|Marina|King City|Solvang|Buellton|Lompoc|Arroyo Grande|Pismo Beach|San Luis Obispo|Atascadero|Paso Robles|Morro Bay|Cambria",
+"Colorado":"Denver|Colorado Springs|Aurora|Fort Collins|Lakewood|Thornton|Arvada|Westminster|Pueblo|Centennial|Boulder|Greeley|Longmont|Loveland|Grand Junction|Broomfield|Castle Rock|Commerce City|Parker|Littleton|Northglenn|Brighton|Wheat Ridge|Englewood|Lafayette|Louisville|Erie|Superior|Golden|Windsor|Evans|Fountain|Cañon City|Durango|Montrose|Steamboat Springs|Glenwood Springs|Aspen|Vail|Breckenridge|Silverthorne|Frisco|Dillon|Estes Park|Fort Morgan|Sterling|Brush|Alamosa|Trinidad|La Junta|Lamar|Rifle|Craig|Delta|Cortez|Ouray|Telluride|Pagosa Springs|Salida|Buena Vista|Leadville|Fairplay|Idaho Springs|Evergreen|Conifer|Bailey|Woodland Park|Manitou Springs|Monument|Palmer Lake|Johnstown|Berthoud|Frederick|Firestone|Dacono|Hudson|Keenesburg|Fort Lupton|Platteville|Milliken|Wellington|Timnath|Severance",
+"Connecticut":"Bridgeport|New Haven|Stamford|Hartford|Waterbury|Norwalk|Danbury|New Britain|Meriden|Bristol|Milford|Shelton|Norwich|Torrington|Trumbull|Naugatuck|Newington|Manchester|West Hartford|Greenwich|Fairfield|Hamden|Stratford|East Hartford|Middletown|Wallingford|Enfield|Southington|Vernon|Wethersfield|Windham|New London|Groton|Ansonia|Derby|Seymour|Cheshire|South Windsor|Windsor|Bloomfield|Rocky Hill|Glastonbury|Newtown|Brookfield|Ridgefield|Wilton|Westport|Darien|New Canaan|Monroe|Oxford|Suffield|Windsor Locks|Ellington|Tolland|Coventry|Mansfield|Killingly|Plainfield|Putnam|Waterford|Montville|Ledyard|Stonington|Guilford|Madison|Clinton|Old Saybrook|Essex|Branford|East Haven|West Haven|Woodbridge|Orange",
+"Delaware":"Wilmington|Dover|Newark|Middletown|Smyrna|Milford|Seaford|Georgetown|Elsmere|New Castle|Millsboro|Laurel|Harrington|Lewes|Milton|Clayton|Rehoboth Beach|Camden|Felton|Delaware City|Bear|Glasgow|Hockessin|Pike Creek|Christiana|Brookside|Newport|Bellefonte|Arden|Odessa|Townsend|Dagsboro|Selbyville|Frankford|Ocean View|Bethany Beach|Fenwick Island|Millville|Dewey Beach|Bridgeville|Greenwood|Farmington|Viola|Ellendale|Frederica|Magnolia|Wyoming|Kent Acres|Rising Sun",
+"District of Columbia":"Washington",
+"Florida":"Jacksonville|Miami|Tampa|Orlando|St. Petersburg|Hialeah|Tallahassee|Fort Lauderdale|Port St. Lucie|Cape Coral|Pembroke Pines|Hollywood|Gainesville|Miramar|Coral Springs|Clearwater|Palm Bay|Lakeland|Pompano Beach|Davie|Miami Gardens|Boca Raton|Sunrise|Sarasota|Naples|Pensacola|Key West|Daytona Beach|Ocala|Melbourne|Palm Coast|Deltona|Largo|Deerfield Beach|Boynton Beach|Lauderhill|Weston|Fort Myers|Kissimmee|Homestead|Tamarac|Delray Beach|Ormond Beach|Port Orange|Wellington|Jupiter|Sanford|Altamonte Springs|Apopka|Ocoee|Winter Garden|Winter Park|Oviedo|Casselberry|Longwood|Lake Mary|Clermont|Leesburg|Eustis|Mount Dora|Tavares|The Villages|Inverness|Brooksville|Spring Hill|New Port Richey|Port Richey|Land O' Lakes|Wesley Chapel|Zephyrhills|Plant City|Brandon|Riverview|Valrico|Seffner|Lutz|Temple Terrace|Pinellas Park|Seminole|Dunedin|Tarpon Springs|Palm Harbor|Safety Harbor|Oldsmar|Bradenton|Palmetto|Venice|North Port|Port Charlotte|Punta Gorda|Fort Pierce|Stuart|Vero Beach|Sebastian|Palm City|Jensen Beach|Okeechobee|Belle Glade|Clewiston|Immokalee|Marco Island|Bonita Springs|Estero|Lehigh Acres|Fort Walton Beach|Destin|Niceville|Crestview|Panama City|Panama City Beach|Lynn Haven|Marianna|Quincy|Crawfordville|Perry|Lake City|Starke|Palatka|Crescent City|DeLand|New Smyrna Beach|Edgewater|Titusville|Cocoa|Cocoa Beach|Merritt Island|Rockledge|Viera|Satellite Beach|Indialantic|Haines City|Davenport|Poinciana|Arcadia|Sebring|Avon Park|Wauchula|Bartow|Lake Wales|Mulberry|Frostproof|Auburndale|Winter Haven|Dundee|Lake Alfred|Eagle Lake|Fort Meade",
+"Georgia":"Atlanta|Columbus|Augusta|Macon|Savannah|Athens|Sandy Springs|Roswell|Albany|Johns Creek|Warner Robins|Alpharetta|Marietta|Valdosta|Smyrna|Dunwoody|Rome|East Point|Peachtree City|Gainesville|Hinesville|Dalton|Douglasville|Newnan|Statesboro|Brookhaven|Duluth|Lawrenceville|Snellville|Stonecrest|Mableton|South Fulton|Woodstock|Kennesaw|Acworth|Canton|Cartersville|Carrollton|Villa Rica|Douglas|Bremen|LaGrange|Tifton|Moultrie|Thomasville|Americus|Bainbridge|Cairo|Camilla|Dublin|Milledgeville|Eatonton|Greensboro|Madison|Monroe|Winder|Jefferson|Commerce|Cornelia|Clarkesville|Dahlonega|Ellijay|Blue Ridge|Blairsville|Hiawassee|Clayton|Toccoa|Hartwell|Elberton|Washington|Thomson|Waynesboro|Swainsboro|Vidalia|Claxton|Reidsville|Jesup|Brunswick|St. Marys|Kingsland|Waycross|Fitzgerald|Cordele|Perry|Fort Valley|Byron|Centerville|Rincon|Pooler|Richmond Hill|Hampton|McDonough|Stockbridge|Locust Grove|Jackson|Griffin|Barnesville|Forsyth|Zebulon|Thomaston|Manchester|West Point|Hogansville|Grantville|Palmetto|Fairburn|Union City|College Park|Forest Park|Riverdale|Jonesboro|Lovejoy|Hapeville|Chamblee|Doraville|Tucker|Stone Mountain|Decatur|Avondale Estates|Clarkston|Lilburn|Norcross|Suwanee|Sugar Hill|Buford|Flowery Branch|Oakwood|Braselton|Hoschton|Auburn|Dacula|Grayson|Loganville|Social Circle|Covington|Oxford|Porterdale|Conyers|Lithonia|Ellenwood|Redan|Panthersville",
+"Hawaii":"Honolulu|Hilo|Kailua|Kapolei|Kaneohe|Waipahu|Pearl City|Mililani|Kahului|Ewa Beach|Kihei|Lahaina|Wailuku|Lihue|Kalaheo|Wahiawa|Aiea|Waimea|Hanalei|Kailua-Kona|Kona|Waikoloa|Hawi|Princeville|Kapaa|Koloa|Poipu|Eleele|Hanapepe|Kaunakakai|Lanai City|Hana|Paia|Makawao|Pukalani|Haiku|Kahuku|Laie|Haleiwa|Waialua|Anahola|Kilauea|Hanamaulu|Puhi|Lawai|Kekaha",
+"Idaho":"Boise|Meridian|Nampa|Idaho Falls|Caldwell|Pocatello|Coeur d'Alene|Twin Falls|Post Falls|Lewiston|Rexburg|Moscow|Kuna|Eagle|Ammon|Chubbuck|Hayden|Mountain Home|Blackfoot|Garden City|Jerome|Burley|Rupert|Hailey|Ketchum|Sun Valley|McCall|Sandpoint|Bonners Ferry|Priest River|Rathdrum|Hayden Lake|Dalton Gardens|Star|Middleton|Emmett|Fruitland|Payette|Weiser|Gooding|Wendell|Buhl|Filer|Kimberly|American Falls|Preston|Soda Springs|Montpelier|Malad City|Salmon|Challis|Arco|Stanley|Kellogg|Wallace|Osburn|Pinehurst|St. Maries|Orofino|Grangeville|Cottonwood|Kamiah|Rigby|Shelley|Sugar City|St. Anthony|Driggs|Victor|Lava Hot Springs",
+"Illinois":"Chicago|Aurora|Joliet|Naperville|Rockford|Springfield|Elgin|Peoria|Waukegan|Cicero|Champaign|Bloomington|Decatur|Evanston|Schaumburg|Bolingbrook|Palatine|Skokie|Orland Park|Oak Park|Quincy|Moline|Belleville|Carbondale|Edwardsville|Arlington Heights|Berwyn|Oak Lawn|Tinley Park|Downers Grove|Wheaton|Lombard|Elmhurst|Glen Ellyn|Hoffman Estates|Mount Prospect|Des Plaines|Niles|Park Ridge|Morton Grove|Glenview|Northbrook|Highland Park|Lake Forest|Libertyville|Vernon Hills|Buffalo Grove|Wheeling|Rolling Meadows|Streamwood|Bartlett|Carol Stream|West Chicago|Batavia|St. Charles|Geneva|Oswego|Plainfield|Romeoville|Lockport|New Lenox|Mokena|Frankfort|Homewood|Flossmoor|Matteson|Richton Park|Country Club Hills|Harvey|Markham|Dolton|Calumet City|Lansing|Kankakee|Bourbonnais|Bradley|Ottawa|Streator|LaSalle|Peru|Princeton|Sterling|Rock Falls|Dixon|Freeport|DeKalb|Sycamore|Rochelle|Yorkville|Morris|Pontiac|Normal|Lincoln|Taylorville|Jacksonville|Galesburg|Macomb|Canton|Pekin|East Peoria|Morton|Washington|Danville|Rantoul|Urbana|Savoy|Charleston|Mattoon|Effingham|Centralia|Mount Vernon|Marion|Herrin|West Frankfort|Murphysboro|Cairo|East St. Louis|Granite City|Alton|Godfrey|Wood River|Collinsville|O'Fallon|Fairview Heights|Shiloh|Swansea|Waterloo|Columbia|Highland|Jerseyville|Carlinville|Litchfield|Hillsboro|Vandalia|Salem|Olney|Robinson|Lawrenceville|Newton|Shelbyville|Pana|Sullivan|Tuscola|Arcola|Paris|Marshall|Casey|Greenville|Staunton|Gillespie|Benton|West City|Christopher|Du Quoin|Pinckneyville|Nashville|Sparta|Chester|Red Bud|Freeburg|Mascoutah",
+"Indiana":"Indianapolis|Fort Wayne|Evansville|South Bend|Carmel|Fishers|Bloomington|Hammond|Gary|Lafayette|Muncie|Noblesville|Terre Haute|Kokomo|Anderson|Greenwood|Elkhart|Mishawaka|Lawrence|Jeffersonville|Columbus|Portage|Valparaiso|Richmond|West Lafayette|Marion|Michigan City|Merrillville|Schererville|Dyer|Munster|Highland|Griffith|Crown Point|Lowell|Cedar Lake|St. John|Hobart|Lake Station|Whiting|East Chicago|Warsaw|Plymouth|Goshen|Nappanee|Wakarusa|Middlebury|Bristol|Angola|Auburn|Garrett|Kendallville|Lagrange|Shipshewana|Topeka|Albion|Columbia City|Huntington|Bluffton|Decatur|Berne|Portland|Winchester|Union City|New Castle|Rushville|Connersville|Greensburg|Batesville|Madison|North Vernon|Seymour|Bedford|Mitchell|Washington|Jasper|Huntingburg|Ferdinand|Tell City|Princeton|Vincennes|Linton|Sullivan|Brazil|Clinton|Crawfordsville|Lebanon|Zionsville|Westfield|Franklin|Greenfield|Shelbyville|Martinsville|Mooresville|Plainfield|Avon|Brownsburg|Danville|Greencastle|Spencer|Nashville|Rensselaer|Monticello|Logansport|Peru|Wabash|North Manchester|Rochester|Winamac|Knox|LaPorte|New Carlisle|Walkerton|Bremen",
+"Iowa":"Des Moines|Cedar Rapids|Davenport|Sioux City|Iowa City|West Des Moines|Ankeny|Waterloo|Council Bluffs|Ames|Dubuque|Urbandale|Cedar Falls|Bettendorf|Mason City|Marshalltown|Ottumwa|Fort Dodge|Clinton|Burlington|Muscatine|Coralville|North Liberty|West Liberty|Newton|Indianola|Pella|Oskaloosa|Boone|Webster City|Clear Lake|Algona|Spencer|Storm Lake|Denison|Carroll|Atlantic|Creston|Chariton|Centerville|Fairfield|Mount Pleasant|Keokuk|Fort Madison|Waverly|Decorah|Waukon|Independence|Oelwein|Dyersville|Maquoketa|DeWitt|Eldridge|Le Claire|Grinnell|Knoxville|Winterset|Norwalk|Waukee|Clive|Johnston|Grimes|Polk City|Altoona|Pleasant Hill|Bondurant|Huxley|Story City|Nevada|Humboldt|Emmetsburg|Estherville|Spirit Lake|Milford|Sheldon|Orange City|Sioux Center|Rock Valley|Hull|Le Mars|Cherokee|Ida Grove|Onawa|Missouri Valley|Harlan|Audubon|Greenfield|Bedford|Clarinda|Shenandoah|Red Oak|Glenwood|Tabor|Malvern|Osceola|Leon|Mount Ayr|Albia|Eddyville|Sigourney|Williamsburg|Marengo|Tama|Toledo|Vinton|New Hampton|Charles City|Hampton|Clarion|Eagle Grove|Belmond|Garner|Britt|Forest City|Lake Mills|Northwood|Osage|St. Ansgar|Riceville|Cresco|Caledonia",
+"Kansas":"Wichita|Overland Park|Kansas City|Olathe|Topeka|Lawrence|Shawnee|Manhattan|Lenexa|Salina|Hutchinson|Leavenworth|Leawood|Dodge City|Garden City|Emporia|Hays|Derby|Junction City|Newton|Andover|Gardner|Prairie Village|Merriam|Mission|Roeland Park|Fairway|Westwood|Mission Hills|Stilwell|Spring Hill|Paola|Ottawa|Fort Scott|Pittsburg|Coffeyville|Independence|Parsons|Chanute|Iola|Burlington|McPherson|Hesston|Hillsboro|Marion|Pratt|Great Bend|Larned|Liberal|Ulysses|Goodland|Colby|Oakley|Russell|Concordia|Beloit|Minneapolis|Abilene|Clay Center|Wamego|Holton|Atchison|Tonganoxie|Bonner Springs|Edwardsville|Haysville|Mulvane|Rose Hill|Augusta|El Dorado|Winfield|Arkansas City|Wellington|Clearwater|Goddard|Maize|Valley Center|Park City|Bel Aire|Kechi|Sedgwick|Halstead|Buhler|Inman|Herington|Council Grove|Alma|St. Marys|Rossville|Silver Lake|Auburn|Wakarusa|Oskaloosa|Valley Falls|Norton|Phillipsburg|Smith Center|Osborne|Stockton|Hill City|WaKeeney|Quinter|Gove|Oberlin|St. Francis|Atwood|Hoxie",
+"Kentucky":"Louisville|Lexington|Bowling Green|Owensboro|Covington|Georgetown|Richmond|Florence|Hopkinsville|Nicholasville|Elizabethtown|Henderson|Frankfort|Independence|Jeffersontown|Paducah|Radcliff|Ashland|Murray|Winchester|Madisonville|Middlesboro|Danville|Somerset|Corbin|London|Berea|Mount Sterling|Versailles|Paris|Shelbyville|Lawrenceburg|Bardstown|Shepherdsville|Mount Washington|Hillview|Pewee Valley|Crestwood|La Grange|Prospect|Anchorage|Middletown|Douglass Hills|Lyndon|St. Matthews|Shively|Fairdale|Valley Station|Okolona|Newburg|Fern Creek|Highview|West Buechel|Buechel|Hurstbourne|Fort Thomas|Newport|Bellevue|Dayton|Highland Heights|Taylor Mill|Erlanger|Elsmere|Edgewood|Villa Hills|Crestview Hills|Fort Mitchell|Lakeside Park|Crescent Springs|Park Hills|Wilder|Southgate|Woodlawn|Silver Grove|Alexandria|Cold Spring|Maysville|Morehead|Pikeville|Prestonsburg|Hazard|Harlan|Williamsburg|Monticello|Albany|Burkesville|Columbia|Campbellsville|Lebanon|Springfield|Hodgenville|Vine Grove|Brandenburg|Hardinsburg|Leitchfield|Glasgow|Cave City|Horse Cave|Munfordville|Greensburg|Edmonton|Tompkinsville|Scottsville|Franklin|Russellville|Auburn|Cadiz|Princeton|Marion|Mayfield|Benton|Fulton|Hickman|Clinton|Calvert City|Morganfield|Providence|Sebree|Hartford|Beaver Dam",
+"Louisiana":"New Orleans|Baton Rouge|Shreveport|Lafayette|Lake Charles|Kenner|Bossier City|Monroe|Alexandria|Houma|New Iberia|Slidell|Prairieville|Laplace|Marrero|Ruston|Sulphur|Natchitoches|Opelousas|Zachary|Thibodaux|Mandeville|Covington|Hammond|Ponchatoula|Denham Springs|Walker|Central|Baker|Gonzales|Donaldsonville|Plaquemine|New Roads|St. Francisville|Bogalusa|Franklinton|Amite|Kentwood|Greensburg|Livingston|Springfield|Abbeville|Crowley|Rayne|Church Point|Eunice|Mamou|Ville Platte|Bunkie|Marksville|Pineville|Ball|Leesville|DeRidder|Jennings|Welsh|Kaplan|Erath|Morgan City|Franklin|Patterson|Berwick|Lockport|Galliano|Cut Off|Larose|Golden Meadow|Chalmette|Arabi|Gretna|Harvey|Terrytown|Westwego|Avondale|Luling|Destrehan|Boutte|Hahnville|Norco|Vacherie|Raceland|Mathews|Des Allemands|Paradis|Bayou Gauche|Belle Chasse|Port Sulphur|Buras|Empire|Grand Isle|Jean Lafitte|Barataria|Crown Point|Lafitte|Harahan|River Ridge|Metairie|St. Rose|Ama",
+"Maine":"Portland|Lewiston|Bangor|South Portland|Auburn|Biddeford|Sanford|Saco|Augusta|Westbrook|Waterville|Brunswick|Presque Isle|Brewer|Bath|Ellsworth|Caribou|Old Town|Rockland|Belfast|Gorham|Windham|Scarborough|Falmouth|Cumberland|Yarmouth|Freeport|Topsham|Lisbon|Lisbon Falls|Gardiner|Hallowell|Farmingdale|Winthrop|Oakland|Skowhegan|Pittsfield|Newport|Dover-Foxcroft|Lincoln|Millinocket|Houlton|Madawaska|Fort Kent|Van Buren|Machias|Calais|Eastport|Bar Harbor|Mount Desert|Southwest Harbor|Northeast Harbor|Camden|Rockport|Thomaston|Waldoboro|Damariscotta|Wiscasset|Boothbay Harbor|Kennebunk|Kennebunkport|Wells|Ogunquit|York|Kittery|Berwick|Waterboro|Standish|Naples|Bridgton|Bethel|Rumford|Mexico|Farmington|Kingfield|Rangeley|Jackman|Greenville|Guilford|Milo|Brownville|Howland|Orono|Hampden|Winterport|Bucksport|Castine",
+"Maryland":"Baltimore|Frederick|Rockville|Gaithersburg|Bowie|Hagerstown|Annapolis|College Park|Salisbury|Towson|Waldorf|Laurel|Bethesda|Silver Spring|Dundalk|Glen Burnie|Ellicott City|Columbia|Germantown|Cumberland|Wheaton|Aspen Hill|Potomac|North Bethesda|Greater Upper Marlboro|Catonsville|Woodlawn|Essex|Parkville|Carney|Perry Hall|Owings Mills|Pikesville|Randallstown|Milford Mill|Lochearn|Reisterstown|Bel Air|Aberdeen|Havre de Grace|Elkton|North East|Chestertown|Centreville|Easton|Cambridge|Denton|Ocean City|Berlin|Snow Hill|Princess Anne|Pocomoke City|Crisfield|Fruitland|Federalsburg|La Plata|Leonardtown|Lexington Park|California|Mechanicsville|Charlotte Hall|Hughesville|Clinton|Fort Washington|Oxon Hill|Suitland|District Heights|Forestville|Upper Marlboro|Largo|Landover|Hyattsville|New Carrollton|Greenbelt|Berwyn Heights|Riverdale Park|Takoma Park|Langley Park|Adelphi|Chillum|Mount Rainier|Brentwood|Bladensburg|Edmonston|Cottage City|Colmar Manor",
+"Massachusetts":"Boston|Worcester|Springfield|Cambridge|Lowell|Brockton|New Bedford|Quincy|Lynn|Fall River|Newton|Lawrence|Somerville|Framingham|Haverhill|Waltham|Malden|Brookline|Plymouth|Medford|Salem|Amherst|Pittsfield|Beverly|Taunton|Attleboro|Weymouth|Revere|Leominster|Fitchburg|Holyoke|Methuen|Everett|Chelsea|Peabody|Marlborough|Watertown|Arlington|Westfield|Chicopee|Woburn|Braintree|Randolph|Billerica|Chelmsford|Dracut|Tewksbury|Andover|North Andover|Lexington|Needham|Wellesley|Natick|Ashland|Hopkinton|Milford|Franklin|Mansfield|Foxborough|Sharon|Norwood|Dedham|Westwood|Walpole|Canton|Stoughton|Avon|Holbrook|Abington|Whitman|Rockland|Hanover|Norwell|Scituate|Hingham|Cohasset|Duxbury|Kingston|Plymouth|Wareham|Bourne|Sandwich|Barnstable|Yarmouth|Dennis|Brewster|Orleans|Eastham|Wellfleet|Truro|Provincetown|Harwich|Chatham|Falmouth|Mashpee|Nantucket|Oak Bluffs|Edgartown|Vineyard Haven|Nantucket|Newburyport|Amesbury|Salisbury|Ipswich|Hamilton|Wenham|Manchester-by-the-Sea|Gloucester|Rockport|Essex",
+"Michigan":"Detroit|Grand Rapids|Warren|Sterling Heights|Lansing|Ann Arbor|Flint|Dearborn|Livonia|Troy|Westland|Farmington Hills|Kalamazoo|Wyoming|Southfield|Rochester Hills|Taylor|Pontiac|St. Clair Shores|Muskegon|Traverse City|Saginaw|Marquette|Novi|Dearborn Heights|Battle Creek|Portage|East Lansing|Kentwood|Redford|Roseville|Royal Oak|Eastpointe|Bay City|Jackson|Madison Heights|Oak Park|Inkster|Hamtramck|Highland Park|Harper Woods|Grosse Pointe Woods|Grosse Pointe Park|Grosse Pointe Farms|Grosse Pointe|Birmingham|Bloomfield Hills|Bloomfield Township|West Bloomfield|Waterford|White Lake|Commerce|Milford|Brighton|Howell|Hartland|Fenton|Grand Blanc|Flushing|Davison|Clio|Burton|Swartz Creek|Linden|Mount Morris|Flint Township|Mundy Township|Saginaw Township|Midland|Bay City|Essexville|Auburn|Freeland|Frankenmuth|Caro|Caro|Bad Axe|Sandusky|Port Huron|Marysville|St. Clair|Marine City|Algonac|Richmond|Armada|Romeo|Washington|Shelby Township|Macomb|Clinton Township|Harrison Township|Mount Clemens|New Baltimore|Chesterfield|Lenox|Ray|Memphis|Almont|Capac|Imlay City|Lapeer|North Branch|Oxford|Lake Orion|Rochester|Auburn Hills|Clarkston|Waterford|Keego Harbor|Sylvan Lake|Orchard Lake|Walled Lake|Wolverine Lake|Wixom|South Lyon|Novi|Northville|Plymouth|Canton|Wayne|Belleville|Van Buren|Romulus|Lincoln Park|Allen Park|Melvindale|River Rouge|Ecorse|Wyandotte|Trenton|Woodhaven|Brownstown|Flat Rock|Rockwood|Gibraltar|Southgate|Riverview",
+"Minnesota":"Minneapolis|St. Paul|Rochester|Duluth|Bloomington|Brooklyn Park|Plymouth|Maple Grove|Woodbury|Eagan|Coon Rapids|Eden Prairie|Blaine|Burnsville|Lakeville|Minnetonka|St. Cloud|Mankato|Moorhead|Edina|St. Louis Park|Richfield|Shakopee|Chaska|Chanhassen|Prior Lake|Savage|Burnsville|Apple Valley|Rosemount|Farmington|Lakeville|Northfield|Owatonna|Faribault|Red Wing|Winona|La Crosse (MN)|Austin|Albert Lea|Mankato|North Mankato|New Ulm|Fairmont|Worthington|Marshall|Willmar|Hutchinson|Litchfield|St. Peter|Waseca|Waconia|Delano|Buffalo|Monticello|Elk River|Otsego|Zimmerman|Big Lake|Becker|Sartell|Sauk Rapids|Waite Park|St. Joseph|Cold Spring|Alexandria|Fergus Falls|Detroit Lakes|Bemidji|Brainerd|Baxter|Little Falls|Staples|Wadena|Park Rapids|Grand Rapids|Hibbing|Virginia|Cloquet|Superior (MN)|Esko|Hermantown|Proctor|Two Harbors|Grand Marais|Ely|Tower|Cook|Orr|International Falls|Thief River Falls|Crookston|East Grand Forks|Roseau|Warroad|Baudette",
+"Mississippi":"Jackson|Gulfport|Southaven|Biloxi|Hattiesburg|Olive Branch|Tupelo|Meridian|Greenville|Horn Lake|Clinton|Pearl|Madison|Starkville|Columbus|Vicksburg|Pascagoula|Laurel|Ocean Springs|Oxford|Ridgeland|Brandon|Flowood|D'Iberville|Long Beach|Petal|Gautier|Moss Point|Bay St. Louis|Waveland|Diamondhead|Pass Christian|Wiggins|Poplarville|Picayune|Waynesboro|Richton|Columbia|Prentiss|Collins|Mendenhall|Magee|Crystal Springs|Hazlehurst|Brookhaven|McComb|Magnolia|Summit|Liberty|Gloster|Natchez|Centreville|Woodville|Port Gibson|Fayette|Meadville|Canton|Carthage|Kosciusko|Winona|Louisville|Ackerman|Eupora|Houston|Amory|Aberdeen|Corinth|Booneville|Iuka|Baldwyn|New Albany|Pontotoc|Tupelo|Saltillo|Verona|Shannon|Nettleton|Fulton|Mantachie|Ripley|Holly Springs|Senatobia|Batesville|Water Valley|Como|Sardis|Tunica|Cleveland|Indianola|Greenwood|Winona|Charleston|Clarksdale|Rosedale|Leland|Itta Bena|Yazoo City|Belzoni|Greenville|Hollandale|Moorhead|Ruleville|Carthage|Philadelphia|DeKalb|Quitman|Butler|Stonewall|Forest|Morton|Newton|Decatur|Union|Conehatta",
+"Missouri":"Kansas City|St. Louis|Springfield|Columbia|Independence|Lee's Summit|O'Fallon|St. Joseph|St. Charles|Blue Springs|St. Peters|Florissant|Joplin|Chesterfield|Jefferson City|Wentzville|Cape Girardeau|Wildwood|Ballwin|Sedalia|Liberty|Raytown|Gladstone|Grandview|Belton|Raymore|Lee's Summit|Blue Springs|Grain Valley|Oak Grove|Pleasant Hill|Harrisonville|Warrensburg|Sedalia|Marshall|Boonville|Moberly|Kirksville|Hannibal|Mexico|Fulton|Rolla|Lebanon|Waynesville|St. Robert|Camdenton|Osage Beach|Lake Ozark|Eldon|California|Jefferson City|Fulton|Sikeston|Poplar Bluff|Dexter|Kennett|Cape Girardeau|Jackson|Perryville|Farmington|Bonne Terre|Park Hills|Flat River|Fredericktown|Ste. Genevieve|De Soto|Festus|Crystal City|Hillsboro|Arnold|Imperial|Barnhart|House Springs|Eureka|Pacific|Union|Washington|St. Clair|Sullivan|Owensville|Hermann|Warrenton|Troy|Wright City|Bowling Green|Louisiana|Bowling Green|Elsberry|Wentzville|O'Fallon|Lake St. Louis|Dardenne Prairie|Cottleville|Weldon Spring|St. Charles|St. Peters|St. Paul|Troy|Moscow Mills|Winfield|Warrenton",
+"Montana":"Billings|Missoula|Great Falls|Bozeman|Butte|Helena|Kalispell|Havre|Anaconda|Miles City|Belgrade|Livingston|Laurel|Whitefish|Sidney|Glendive|Lewistown|Glasgow|Hamilton|Dillon|Polson|Columbia Falls|Evergreen|Kalispell|Bigfork|Lakeside|Somers|Ronan|St. Ignatius|Pablo|Evaro|Frenchtown|Lolo|Florence|Stevensville|Hamilton|Corvallis|Darby|Sula|Wisdom|Deer Lodge|Anaconda|Philipsburg|Drummond|Clinton|Seeley Lake|Lincoln|Augusta|Choteau|Conrad|Shelby|Cut Bank|Browning|Valier|Sunburst|Havre|Malta|Chinook|Harlem|Fort Belknap|Hays|Rocky Boy|Fort Benton|Geraldine|Great Falls|Cascade|Ulm|Vaughn|Sun River|Simms|Fairfield|Choteau|Valier|Dutton|Power|Brady|Denton|Stanford|Geyser|Neihart|White Sulphur Springs|Harlowton|Judith Gap|Roundup|Hysham|Forsyth|Colstrip|Ashland|Broadus|Ekalaka|Baker|Wibaux|Terry|Circle|Jordan|Winnett|Lewistown|Harlowton|Hobson|Moore|Buffalo|Winnett|Glendive|Sidney|Fairview|Culbertson|Plentywood|Scobey",
+"Nebraska":"Omaha|Lincoln|Bellevue|Grand Island|Kearney|Fremont|Hastings|Norfolk|North Platte|Columbus|Papillion|La Vista|Scottsbluff|South Sioux City|Beatrice|Lexington|Gering|Alliance|Blair|York|Ralston|Plattsmouth|Chalco|Millard|Elkhorn|Gretna|Springfield|Louisville|Plattsmouth|Nebraska City|Auburn|Syracuse|Tecumseh|Crete|Seward|Milford|David City|Seward|York|Aurora|Hastings|Holdrege|McCook|North Platte|Lexington|Cozad|Gothenburg|Ogallala|Sidney|Scottsbluff|Gering|Alliance|Chadron|Valentine|Ainsworth|O'Neill|Norfolk|Wayne|West Point|Wisner|Pender|Tekamah|Oakland|Lyons|Fremont|Wahoo|Ashland|Plattsmouth|Glenwood|Falls City|Tecumseh|Pawnee City|Table Rock|Humboldt|Falls City|Nebraska City|Auburn|Fairbury|Hebron|Geneva|Crete|Wilber|Friend|Milford|Seward|Columbus|Schuyler|David City|Stromsburg|Osceola|Central City|Aurora|Henderson|Hastings|Grand Island|Wood River|Shelton|Gibbon|Kearney|Minden|Holdrege|Alma|Beaver City|Arapahoe|Cambridge|McCook|Benkelman|Trenton|Imperial|Ogallala|Big Springs|Chappell|Sidney|Bridgeport|Bayard|Mitchell|Gering|Scottsbluff|Alliance|Hemingford|Chadron|Gordon|Rushville|Valentine|Ainsworth|Bassett|O'Neill|Atkinson|Stuart|Ord|Burwell|Loup City|Broken Bow|Cozad|Lexington|Elwood|Holdrege",
+"Nevada":"Las Vegas|Henderson|Reno|North Las Vegas|Sparks|Carson City|Fernley|Elko|Mesquite|Boulder City|Fallon|Winnemucca|West Wendover|Yerington|Ely|Dayton|Pahrump|Gardnerville|Tonopah|Lovelock|Hawthorne|Battle Mountain|Wells|Caliente|Pioche|Eureka|Austin|Round Mountain|Beatty|Amargosa Valley|Indian Springs|Mount Charleston|Blue Diamond|Laughlin|Bullhead City|Primm|Searchlight|Bunkerville|Overton|Logandale|Moapa|Moapa Valley|Alamo|Hiko|Rachel|Cal-Nev-Ari|Goodsprings|Jean|Sandy Valley|Indian Springs|Mercury|Coyote Springs|Virginia City|Silver Springs|Stagecoach|Silver City|Gold Hill|Storey County|Incline Village|Kingsbury|Stateline|Zephyr Cove|Glenbrook|Crystal Bay|Tahoe City|South Lake Tahoe|Minden|Gardnerville|Genoa|Wellington|Smith Valley|Topaz Lake|Bridgeport|Hawthorne|Schurz|Walker Lake|Yerington|Silver Springs",
+"New Hampshire":"Manchester|Nashua|Concord|Derry|Dover|Rochester|Salem|Merrimack|Hudson|Londonderry|Keene|Bedford|Portsmouth|Goffstown|Laconia|Milford|Durham|Exeter|Windham|Claremont|Somersworth|Berlin|Franklin|Lebanon|Hanover|Keene|Claremont|Newport|Charlestown|Winchester|Hinsdale|Swanzey|Troy|Jaffrey|Peterborough|Dublin|Hillsborough|Antrim|Bennington|Henniker|Warner|Contoocook|Hopkinton|Concord|Bow|Pembroke|Allenstown|Hooksett|Candia|Auburn|Chester|Raymond|Fremont|Epping|Newmarket|Stratham|Greenland|Rye|Hampton|Hampton Falls|Seabrook|Newton|Kingston|Plaistow|Atkinson|Hampstead|Sandown|Danville|East Kingston|Kensington|Brentwood|Exeter|North Hampton|Portsmouth|New Castle|Rye|Durham|Madbury|Lee|Barrington|Farmington|Milton|Wakefield|Wolfeboro|Alton|Gilford|Meredith|Laconia|Belmont|Tilton|Franklin|Bristol|Plymouth|Rumney|Campton|Thornton|Lincoln|Woodstock|Conway|North Conway|Bartlett|Jackson|Gorham|Berlin|Milan|Errol|Colebrook|Pittsburg",
+"New Jersey":"Newark|Jersey City|Paterson|Elizabeth|Edison|Woodbridge|Lakewood|Toms River|Hamilton|Trenton|Clifton|Camden|Brick|Cherry Hill|Passaic|Middletown|Union City|Old Bridge|Bayonne|Atlantic City|Princeton|Hoboken|Morristown|Vineland|Millville|Bridgeton|Salem|Penns Grove|Pennsville|Woodbury|Glassboro|Deptford|Washington Township|Sewell|Williamstown|Monroe Township|Monroeville|Pitman|Clayton|Franklinville|Buena|Hammonton|Egg Harbor City|Galloway|Absecon|Pleasantville|Northfield|Linwood|Somers Point|Ocean City|Sea Isle City|Avalon|Stone Harbor|Cape May|Wildwood|Wildwood Crest|North Wildwood|Middle Township|Cape May Court House|Rio Grande|Erma|Villas|Lower Township|Millville|Bridgeton|Vineland|Franklin|Hamburg|Sussex|Newton|Sparta|Vernon|Hardyston|Wantage|Franklin|Ogdensburg|Hopatcong|Stanhope|Netcong|Mount Arlington|Roxbury|Mount Olive|Hackettstown|Mansfield|Washington|Belvidere|Phillipsburg|Alpha|Pohatcong|Lopatcong|Greenwich|Stewartsville|Hampton|Union|Clinton|Glen Gardner|Lebanon|Califon|Tewksbury|Bedminster|Bernards|Peapack|Far Hills|Bernardsville|Basking Ridge|Warren|Watchung|North Plainfield|Green Brook|Dunellen|South Plainfield|Middlesex|Piscataway|Highland Park|Metuchen|Carteret|Woodbridge|Perth Amboy|Sayreville|Old Bridge|Spotswood|Helmetta|Monroe|Jamesburg|Cranbury|Plainsboro|West Windsor|East Windsor|Hightstown|Robbinsville|Hamilton|Bordentown|Burlington|Beverly|Delanco|Riverside|Delran|Cinnaminson|Palmyra|Riverton|Moorestown|Maple Shade|Evesham|Marlton|Medford|Medford Lakes|Shamong|Southampton|Tabernacle|Pemberton|Browns Mills|New Hanover|Wrightstown",
+"New Mexico":"Albuquerque|Las Cruces|Rio Rancho|Santa Fe|Roswell|Farmington|Clovis|Hobbs|Alamogordo|Carlsbad|Gallup|Los Lunas|Chaparral|Sunland Park|Las Vegas|Portales|Los Alamos|Artesia|Silver City|Truth or Consequences|Bernalillo|Corrales|Rio Rancho|Bernalillo|Placitas|Espanola|Chimayo|Taos|Questa|Red River|Angel Fire|Eagle Nest|Cimarron|Ratón|Clayton|Des Moines|Springer|Roy|Mosquero|Tucumcari|Santa Rosa|Fort Sumner|Clovis|Portales|Texico|Melrose|Grady|Logan|Tucumcari|San Jon|Glenrio|Ruidoso|Alto|Capitan|Carrizozo|Lincoln|Corona|Ancho|Carrizozo|Tularosa|Cloudcroft|Alamogordo|Chaparral|Anthony|Sunland Park|Santa Teresa|Las Cruces|Mesilla|Dona Ana|Radium Springs|Hatch|Truth or Consequences|Williamsburg|Elephant Butte|Caballo|Arrey|Derry|Garfield|Hillsboro|Kingston|Silver City|Bayard|Hurley|Santa Clara|Deming|Lordsburg|Luna|Reserve|Glenwood|Alpine|Springerville|Quemado|Pie Town|Datil|Magdalena|Socorro|Lemitar|Polvadera|San Acacia|San Antonio|Belen|Los Lunas|Belen|Bosque Farms|Peralta|Bernardo|Cochiti|Jemez Springs|Jemez Pueblo|Zia Pueblo|San Ysidro|Cuba|Bloomfield|Aztec|Farmington|Kirtland|Shiprock|Grants|Milan|Gallup|Zuni|Ramah|Thoreau|Crownpoint",
+"New York":"New York City|Buffalo|Rochester|Yonkers|Syracuse|Albany|New Rochelle|Mount Vernon|Schenectady|Utica|White Plains|Troy|Niagara Falls|Binghamton|Ithaca|Poughkeepsie|Saratoga Springs|Kingston|Plattsburgh|Auburn|Watertown|Elmira|Middletown|Newburgh|Spring Valley|Monsey|Nanuet|Suffern|Ramapo|Clarkstown|Orangetown|Nyack|Pearl River|West Haverstraw|Stony Point|Haverstraw|Tarrytown|Irvington|Dobbs Ferry|Ardsley|Elmsford|Greenburgh|Scarsdale|Eastchester|Bronxville|Tuckahoe|Pelham|Larchmont|Mamaroneck|Rye|Rye Brook|Port Chester|Harrison|Purchase|White Plains|Valhalla|Hawthorne|Pleasantville|Chappaqua|Armonk|Bedford|Katonah|Somers|Yorktown|Cortlandt|Peekskill|Ossining|Croton-on-Hudson|Buchanan|Verplanck|Montrose|Briarcliff Manor|New City|Congers|Valley Cottage|West Nyack|Bardonia|Blauvelt|Tappan|Orangeburg|Piermont|Grand View|Upper Nyack|South Nyack|Chestnut Ridge|Airmont|Wesley Hills|Kaser|New Square|Haverstraw|Pomona|Thiells|Garnerville|Mount Ivy|New Hempstead|Pomona|Ladentown|Tomkins Cove|Stony Point|Harriman|Monroe|Chester|Goshen|Warwick|Florida|Washingtonville|Montgomery|Walden|New Paltz|Highland|Marlborough|Milton|Hyde Park|Rhinebeck|Red Hook|Pine Plains|Millerton|Amenia|Wappingers Falls|Beacon|Fishkill|Hopewell Junction|LaGrange|Arlington|Poughkeepsie|Fairview|Wappinger|Pleasant Valley|Salt Point|Clinton Corners|Stanfordville",
+"North Carolina":"Charlotte|Raleigh|Greensboro|Durham|Winston-Salem|Fayetteville|Cary|Wilmington|High Point|Concord|Asheville|Greenville|Gastonia|Jacksonville|Apex|Chapel Hill|Rocky Mount|Huntersville|Burlington|Hickory|Mooresville|Kannapolis|Wilson|Kinston|Salisbury|Monroe|Sanford|Statesville|Thomasville|Morganton|New Bern|Havelock|Morehead City|Jacksonville|Lumberton|Fayetteville|Hope Mills|Raeford|Laurinburg|Rockingham|Hamlet|Pinehurst|Southern Pines|Aberdeen|Sanford|Lillington|Dunn|Benson|Smithfield|Selma|Clayton|Knightdale|Wendell|Zebulon|Wake Forest|Rolesville|Fuquay-Varina|Holly Springs|Morrisville|Durham|Chapel Hill|Carrboro|Hillsborough|Mebane|Graham|Burlington|Elon|Gibsonville|Reidsville|Eden|Madison|Mayodan|Wentworth|Yanceyville|Roxboro|Oxford|Henderson|Louisburg|Franklinton|Warrenton|Roanoke Rapids|Weldon|Ahoskie|Murfreesboro|Elizabeth City|Camden|Edenton|Plymouth|Washington|Belhaven|Greenville|Winterville|Ayden|Farmville|Snow Hill|Goldsboro|Mount Olive|La Grange|Kinston|New Bern|Havelock|Cherry Point|Morehead City|Beaufort|Atlantic Beach|Emerald Isle|Swansboro|Sneads Ferry|Holly Ridge|Surf City|Topsail Beach|Wrightsville Beach|Carolina Beach|Kure Beach|Southport|Oak Island|Shallotte|Holden Beach|Ocean Isle Beach|Sunset Beach|Calabash|Whiteville|Elizabethtown|Lumberton|Pembroke|Laurinburg|Aberdeen",
+"North Dakota":"Fargo|Bismarck|Grand Forks|Minot|West Fargo|Williston|Dickinson|Mandan|Jamestown|Wahpeton|Devils Lake|Valley City|Grafton|Gwinner|Rugby|Beulah|Bottineau|New Town|Watford City|Garrison|Bismarck|Lincoln|Baldwin|Wilton|Washburn|Underwood|Riverdale|Coleharbor|Turtle Lake|Max|Garrison|Douglas|Drake|Anamoose|Harvey|Fessenden|New Rockford|Carrington|Cooperstown|Finley|Mayville|Hillsboro|Halstad|Ada|Twin Valley|Fertile|Mentor|Erskine|McIntosh|Fosston|Crookston|Grand Forks|East Grand Forks|Thompson|Larimore|Northwood|Hatton|Buxton|Reynolds|Grandin|Hillsboro|Kelso|Blanchard|Portland|Mayville|Casselton|Mapleton|Kindred|Horace|Harwood|Argusville|Arthur|Hunter|Arthur|Gardner|Grandin|Hankinson|Lidgerwood|Fairmount|Rosholt|Wahpeton|Breckenridge|Mooreton|Barney|Wyndmere|Milnor|Rutland|Forman|Cogswell|Ellendale|Oakes|Lisbon|Fort Ransom|Gwinner|Milnor|Mooreton",
+"Ohio":"Columbus|Cleveland|Cincinnati|Toledo|Akron|Dayton|Parma|Canton|Youngstown|Lorain|Hamilton|Springfield|Kettering|Elyria|Lakewood|Cuyahoga Falls|Middletown|Newark|Mansfield|Mentor|Lima|Bowling Green|Sandusky|Athens|Euclid|Beavercreek|Strongsville|Dublin|Fairfield|Findlay|Warren|Lancaster|Lima|Huber Heights|Grove City|Riverside|Reynoldsburg|Pickerington|Westerville|Upper Arlington|Hilliard|Gahanna|Worthington|Bexley|Whitehall|Grandview Heights|New Albany|Pataskala|Canal Winchester|Groveport|Lockbourne|Obetz|Grove City|Galloway|Hilliard|Dublin|Powell|Lewis Center|Sunbury|Delaware|Marion|Mount Vernon|Mount Gilead|Bucyrus|Mansfield|Ashland|Wooster|Millersburg|Coshocton|Zanesville|Cambridge|Caldwell|Woodsfield|Marietta|Belpre|Parkersburg|Athens|Nelsonville|Logan|Lancaster|Circleville|Chillicothe|Waverly|Portsmouth|Ironton|Ashland|Huntington|Gallipolis|Pomeroy|McConnelsville|New Lexington|Somerset|Nelsonville|Lancaster|Canal Winchester|Circleville|Washington Court House|Wilmington|Hillsboro|Greenfield|Waverly|Chillicothe|Waverly|Jackson|Wellston|McArthur|Logan|Nelsonville|Athens|Marietta|Caldwell|Cambridge|Zanesville|Coshocton|New Concord|Dresden|Frazeysburg|Newark|Heath|Granville|Hebron|Pataskala|Etna|Pickerington|Canal Winchester",
+"Oklahoma":"Oklahoma City|Tulsa|Norman|Broken Arrow|Lawton|Edmond|Moore|Midwest City|Enid|Stillwater|Muskogee|Bartlesville|Owasso|Shawnee|Yukon|Bixby|Ardmore|Ponca City|Duncan|Del City|Durant|Sapulpa|Bethany|Mustang|Altus|El Reno|Sand Springs|McAlester|Chickasha|Ada|Tahlequah|Claremore|McAlester|Miami|Okmulgee|Sallisaw|Guthrie|Warr Acres|The Village|Nichols Hills|Forest Park|Harrah|Choctaw|Newcastle|Tuttle|Piedmont|El Reno|Yukon|Mustang|Bethany|Warr Acres|The Village|Spencer|Jones|Luther|Wellston|Chandler|Stroud|Bristow|Drumright|Cushing|Yale|Cleveland|Hominy|Pawhuska|Skiatook|Collinsville|Owasso|Sperry|Skiatook|Barnsdall|Pawhuska|Fairfax|Ralston|Shidler|Ponca City|Newkirk|Tonkawa|Blackwell|Medford|Caldwell|Anthony|Wellington|Tonkawa|Perry|Stillwater|Perry|Morrison|Cleveland|Oilton|Drumright|Cushing|Bristow|Sapulpa|Glenpool|Jenks|Bixby|Broken Arrow|Coweta|Wagoner|Inola|Claremore|Pryor|Chouteau|Locust Grove|Salina|Spavinaw|Jay|Grove|Miami|Vinita|Chelsea|Nowata|Tahlequah|Stilwell|Westville|Sallisaw|Poteau|Heavener|Talihina|Wilburton|Hartshorne|McAlester|Eufaula|Checotah|Henryetta|Okemah|Wetumka|Holdenville|Wewoka|Seminole|Konawa|Maud|Tecumseh|Shawnee|Ada|Pauls Valley|Purcell|Newcastle|Tuttle|Chickasha|Anadarko|Cyril|Apache|Lawton|Cache|Elgin|Duncan|Marlow|Comanche|Walters|Temple|Rush Springs|Ninnekah|Alex",
+"Oregon":"Portland|Salem|Eugene|Gresham|Hillsboro|Beaverton|Bend|Medford|Springfield|Corvallis|Albany|Tigard|Lake Oswego|Keizer|Grants Pass|Oregon City|McMinnville|Redmond|Tualatin|Ashland|West Linn|Milwaukie|Happy Valley|Wilsonville|Sherwood|Newberg|Forest Grove|Dallas|Monmouth|Independence|Stayton|Sublimity|Silverton|Mount Angel|Woodburn|Hubbard|Molalla|Canby|Estacada|Sandy|Boring|Damascus|Gladstone|Oregon City|West Linn|Lake Oswego|Tigard|King City|Durham|Sherwood|Beaverton|Aloha|Cedar Hills|Cedar Mill|Bethany|Rockcreek|Oak Hills|Hillsboro|Cornelius|Forest Grove|Banks|North Plains|Gaston|Yamhill|Carlton|Dayton|Lafayette|Dundee|Newberg|Sheridan|Willamina|Grand Ronde|Lincoln City|Newport|Depoe Bay|Waldport|Yachats|Florence|Reedsport|Coos Bay|North Bend|Bandon|Myrtle Point|Coquille|Powers|Port Orford|Gold Beach|Brookings|Cave Junction|Selma|Grants Pass|Rogue River|Gold Hill|Central Point|Medford|White City|Eagle Point|Shady Cove|Jacksonville|Ashland|Talent|Phoenix|Klamath Falls|Chiloquin|Lakeview|Burns|Hines|John Day|Canyon City|Prairie City|Baker City|La Grande|Pendleton|Hermiston|Umatilla|Boardman|Heppner|Milton-Freewater|Ontario|Vale|Nyssa|The Dalles|Hood River|Cascade Locks|Madras|Prineville|Redmond|Bend|Sisters|La Pine|Sunriver|Burns",
+"Pennsylvania":"Philadelphia|Pittsburgh|Allentown|Erie|Reading|Scranton|Bethlehem|Lancaster|Harrisburg|Altoona|York|State College|Wilkes-Barre|Chester|Easton|Lebanon|Hazleton|New Castle|Johnstown|Williamsport|Pottstown|Carlisle|Norristown|West Chester|Phoenixville|Malvern|Downingtown|Coatesville|Exton|Chester Springs|Kennett Square|Oxford|West Grove|Avondale|Quakertown|Doylestown|Newtown|Langhorne|Levittown|Bristol|Bensalem|Feasterville|Warminster|Hatboro|Horsham|Willow Grove|Abington|Jenkintown|Glenside|Ambler|Blue Bell|Norristown|Conshohocken|Plymouth Meeting|King of Prussia|Wayne|Ardmore|Bryn Mawr|Haverford|Upper Darby|Drexel Hill|Clifton Heights|Lansdowne|Yeadon|Darby|Collingdale|Sharon Hill|Media|Swarthmore|Springfield|Ridley Park|Folsom|Aston|Brookhaven|Upland|Chester|Marcus Hook|Trainer|Eddystone|Wilmington|Aston|Reading|Wyomissing|Sinking Spring|Shillington|Muhlenberg|Kutztown|Blandon|Fleetwood|Birdsboro|Boyertown|Pottstown|Collegeville|Trappe|Schwenksville|Harleysville|Souderton|Telford|Perkasie|Sellersville|Dublin|Doylestown|Buckingham|New Hope|Lambertville|Stockton|Flemington|Clinton|Annandale|Lebanon|Palmyra|Hershey|Hummelstown|Elizabethtown|Mount Joy|Lititz|Ephrata|Lancaster|Millersville|New Holland|Quarryville|Strasburg|Lancaster|York|Hanover|Spring Grove|Dover|Red Lion|Shrewsbury|Glen Rock|Harrisburg|Mechanicsburg|Camp Hill|Carlisle|Enola|Lemoyne|Wormleysburg|New Cumberland|Hummelstown|Middletown|Hershey|Steelton|Highspire|Halifax|Millersburg|Elizabethville|Lykens|Williamsport|Montoursville|South Williamsport|Jersey Shore|Lock Haven|Renovo|Emporium|Coudersport|Port Allegany|Bradford|Olean|Wellsboro|Mansfield|Blossburg|Canton|Towanda|Sayre|Athens|Wyalusing|Tunkhannock|Scranton|Dunmore|Carbondale|Archbald|Blakely|Jessup|Olyphant|Throop|Moosic|Old Forge|Taylor|Avoca|Duryea|Pittston|West Pittston|Exeter|Wyoming|Forty Fort|Kingston|Wilkes-Barre|Nanticoke|Hanover Township|Plains|Edwardsville|Luzerne|Swoyersville|Larksville|Plymouth|Shickshinny|Berwick|Bloomsburg|Danville|Sunbury|Shamokin|Mount Carmel|Kulpmont|Pottsville|Tamaqua|Hazleton|McAdoo|Weatherly|Jim Thorpe|Lehighton|Palmerton|Lansford|Nesquehoning|Summit Hill|Coaldale|Tamaqua",
+"Rhode Island":"Providence|Warwick|Cranston|Pawtucket|East Providence|Woonsocket|Coventry|Cumberland|North Providence|South Kingstown|West Warwick|Johnston|North Kingstown|Newport|Westerly|Bristol|Lincoln|Smithfield|Barrington|Central Falls|East Greenwich|Middletown|Narragansett|Portsmouth|Tiverton|Burrillville|Glocester|Scituate|Foster|Exeter|Richmond|Charlestown|Hopkinton|Little Compton|Jamestown|New Shoreham|Warren|East Greenwich|West Greenwich|Coventry",
+"South Carolina":"Columbia|Charleston|North Charleston|Mount Pleasant|Rock Hill|Greenville|Summerville|Goose Creek|Hilton Head Island|Sumter|Spartanburg|Florence|Aiken|Myrtle Beach|Anderson|Greer|Greenwood|Bluffton|Clemson|Orangeburg|Hanahan|Conway|North Augusta|Easley|Simpsonville|Mauldin|Taylors|Wade Hampton|Greenville|Travelers Rest|Greer|Duncan|Lyman|Wellford|Inman|Boiling Springs|Spartanburg|Woodruff|Roebuck|Moore|Pacolet|Cowpens|Gaffney|Blacksburg|Union|Laurens|Clinton|Newberry|Greenwood|Abbeville|McCormick|Edgefield|Aiken|North Augusta|Beech Island|Clearwater|Warrenville|Langley|Gloverville|Graniteville|Saluda|Lexington|Batesburg|Gilbert|Chapin|Irmo|Ballentine|White Rock|Columbia|Cayce|West Columbia|Springdale|Gaston|Swansea|Pelion|Red Bank|Oak Grove|Hopkins|Eastover|Gadsden|Sumter|Dalzell|Shaw AFB|Wedgefield|Pinewood|Manning|Bishopville|Camden|Lugoff|Elgin|Lancaster|Rock Hill|Fort Mill|Tega Cay|Indian Land|York|Clover|Newport|Chester|Winnsboro|Kershaw|Hartsville|Darlington|Florence|Timmonsville|Lake City|Kingstree|Marion|Mullins|Dillon|Latta|Bennettsville|Cheraw|Darlington|Bishopville|Bishopville",
+"South Dakota":"Sioux Falls|Rapid City|Aberdeen|Brookings|Watertown|Mitchell|Yankton|Pierre|Huron|Vermillion|Spearfish|Box Elder|Brandon|Sturgis|Madison|Belle Fourche|Harrisburg|Tea|Dell Rapids|Hot Springs|Hartford|Canton|Lennox|Garretson|Baltic|Crooks|Renner|Dell Rapids|Flandreau|Madison|Chester|Howard|Salem|Bridgewater|Freeman|Parker|Chancellor|Huron|Miller|Wolsey|Highmore|Kennebec|Presho|Murdo|Kadoka|Wall|Philip|Faith|Dupree|Eagle Butte|Timber Lake|Gettysburg|Selby|Mobridge|Herreid|Eureka|Bowdle|Roscoe|Ipswich|Leola|Aberdeen|Groton|Webster|Sisseton|Milbank|Ortonville|Wilmot|Britton|Britton|Rapid City|Box Elder|Ellsworth|Summerset|Black Hawk|Piedmont|Sturgis|Lead|Deadwood|Spearfish|Whitewood|Belle Fourche|Newell|Nisland|Buffalo|Buffalo Gap|Custer|Hill City|Keystone|Hot Springs|Edgemont|Wasta",
+"Tennessee":"Nashville|Memphis|Knoxville|Chattanooga|Clarksville|Murfreesboro|Franklin|Jackson|Johnson City|Bartlett|Hendersonville|Kingsport|Collierville|Smyrna|Cleveland|Spring Hill|Germantown|Brentwood|Columbia|Gallatin|La Vergne|Cookeville|Mount Juliet|Lebanon|Morristown|Oak Ridge|Bristol|Sevierville|Maryville|Tullahoma|Dyersburg|Union City|Martin|Paris|McMinnville|Manchester|Lawrenceburg|Winchester|Shelbyville|Lewisburg|Athens|Dayton|Crossville|Sparta|Dunlap|Jasper|Kimball|South Pittsburg|Huntsville|Oneida|Harriman|Kingston|Rockwood|Loudon|Lenoir City|Alcoa|Maryville|Sevierville|Pigeon Forge|Gatlinburg|Newport|Dandridge|Jefferson City|Morristown|Greeneville|Johnson City|Elizabethton|Kingsport|Bristol|Rogersville|Sneedville|Tazewell|Harrogate|LaFollette|Jacksboro|Wartburg|Harriman|Oak Ridge|Clinton|Andersonville|Knoxville|Powell|Halls|Karns|Farragut|Alcoa|Maryville|Seymour|Pigeon Forge|Sevierville|Cosby|Newport|Hartford|White Pine|Dandridge|Rutledge|Bean Station|Rogersville|Kingsport|Bulls Gap|Greeneville|Jonesborough|Johnson City|Erwin|Elizabethton|Hampton",
+"Texas":"Houston|San Antonio|Dallas|Austin|Fort Worth|El Paso|Arlington|Corpus Christi|Plano|Laredo|Lubbock|Garland|Irving|Amarillo|Grand Prairie|Brownsville|McKinney|Frisco|Killeen|Mesquite|Waco|Denton|Midland|Odessa|Beaumont|Abilene|Round Rock|Galveston|College Station|Tyler|Pearland|League City|Sugar Land|Missouri City|Baytown|Pasadena|Conroe|The Woodlands|Spring|Katy|Cypress|Humble|Tomball|Magnolia|Cleveland|Dayton|Liberty|Bay City|Angleton|Lake Jackson|Clute|Freeport|Alvin|Friendswood|Dickinson|Texas City|La Marque|Hitchcock|Santa Fe|Galveston|Rosenberg|Richmond|Katy|Fulshear|Needville|Wharton|El Campo|Sealy|Columbus|La Grange|Brenham|Navasota|Bryan|College Station|Madisonville|Huntsville|Livingston|Lufkin|Nacogdoches|Jacksonville|Tyler|Longview|Marshall|Kilgore|Gladewater|Whitehouse|Bullard|Lindale|Mineola|Canton|Athens|Palestine|Crockett|Rusk|Center|Carthage|Texarkana|Atlanta|Pittsburg|Mount Pleasant|Sulphur Springs|Greenville|Commerce|Paris|Bonham|Sherman|Denison|Gainesville|Decatur|Bowie|Denton|Lewisville|Flower Mound|Highland Village|Coppell|Grapevine|Southlake|Keller|Trophy Club|Roanoke|Argyle|Sanger|Pilot Point|Celina|Prosper|Frisco|McKinney|Allen|Plano|Richardson|Murphy|Wylie|Sachse|Rowlett|Garland|Mesquite|Balch Springs|Seagoville|Forney|Terrell|Kaufman|Ennis|Waxahachie|Midlothian|Mansfield|Burleson|Cleburne|Joshua|Alvarado|Venus|Crowley|Everman|Forest Hill|Kennedale|Azle|Saginaw|Haltom City|Watauga|North Richland Hills|Hurst|Euless|Bedford|Colleyville|Grapevine",
+"Utah":"Salt Lake City|West Valley City|Provo|West Jordan|Orem|Sandy|Ogden|St. George|Layton|South Jordan|Lehi|Millcreek|Taylorsville|Murray|Draper|Bountiful|Logan|Roy|Pleasant Grove|Riverton|Kearns|Cottonwood Heights|Midvale|Clearfield|American Fork|Spanish Fork|Springville|Kaysville|Highland|Syracuse|Layton|Clinton|Sunset|Hooper|Roy|Ogden|South Ogden|Washington Terrace|Riverdale|Harrisville|Farr West|Plain City|Pleasant View|North Ogden|Liberty|Eden|Huntsville|Fruit Heights|Farmington|Centerville|West Bountiful|Woods Cross|North Salt Lake|Bountiful|West Kaysville|Eagle Mountain|Saratoga Springs|Payson|Salem|Elk Ridge|Woodland Hills|Mapleton|Springville|Provo|Orem|Lindon|Pleasant Grove|American Fork|Lehi|Highland|Alpine|Cedar Hills|Draper|Sandy|Cottonwood Heights|Holladay|Murray|Midvale|South Salt Lake|Millcreek|Salt Lake City|West Valley City|West Jordan|South Jordan|Herriman|Riverton|Taylorsville|Kearns|Magna|Copperton|Tooele|Stansbury Park|Grantsville|Stockton|Heber|Midway|Park City|Kamas|Coalville|Wanship|Evanston|Wendover|Delta|Fillmore|Nephi|Santaquin|Mona|Eureka|Price|Helper|Wellington|Moab|Monticello|Blanding|Bluff|Kanab|Panguitch|Cedar City|Enoch|Parowan|Beaver|Milford|Richfield|Monroe|Salina|Manti|Ephraim|Gunnison|Centerfield|Mayfield|Vernal|Naples|Roosevelt|Duchesne|Myton|Fort Duchesne",
+"Vermont":"Burlington|Essex|South Burlington|Colchester|Rutland|Bennington|Brattleboro|Barre|Montpelier|Winooski|St. Albans|Newport|Vergennes|Manchester|Middlebury|Springfield|Williston|Shelburne|Hartford|Milton|St. Johnsbury|Lyndon|Derby|Swanton|Fair Haven|Brandon|Poultney|Windsor|Woodstock|White River Junction|Lebanon|Randolph|Northfield|Williamstown|Barre|Montpelier|Waterbury|Stowe|Morrisville|Hyde Park|Johnson|Cambridge|Jeffersonville|Enosburg Falls|Richford|Swanton|Alburg|Isle La Motte|North Hero|Grand Isle|Milton|Georgia|Fairfax|Westford|Jericho|Underhill|Bolton|Richmond|Hinesburg|Charlotte|Ferrisburgh|Bristol|Lincoln|Warren|Waitsfield|Moretown|Duxbury|Waterbury|Bolton|Stowe|Morrisville|Craftsbury|Hardwick|Greensboro|Barton|Derby Line|Newport|Troy|North Troy",
+"Virginia":"Virginia Beach|Norfolk|Chesapeake|Richmond|Newport News|Alexandria|Hampton|Roanoke|Portsmouth|Suffolk|Lynchburg|Harrisonburg|Charlottesville|Danville|Manassas|Petersburg|Fredericksburg|Winchester|Salem|Blacksburg|Arlington|Fairfax|Reston|Herndon|Leesburg|Ashburn|Sterling|Chantilly|Centreville|Burke|Springfield|Annandale|Falls Church|Vienna|McLean|Tysons|Great Falls|Purcellville|Round Hill|Hamilton|Middleburg|Warrenton|Culpeper|Orange|Louisa|Charlottesville|Crozet|Ruckersville|Stanardsville|Waynesboro|Staunton|Harrisonburg|Bridgewater|Broadway|Timberville|Luray|Front Royal|Woodstock|Strasburg|Berryville|Stephens City|Winchester|Martinsburg|Front Royal|Luray|New Market|Harrisonburg|Dayton|Elkton|Broadway|Bridgewater|Verona|Staunton|Waynesboro|Afton|Nellysford|Wintergreen|Lovingston|Amherst|Appomattox|Lynchburg|Bedford|Forest|Roanoke|Salem|Vinton|Cave Spring|Salem|Christiansburg|Blacksburg|Radford|Pulaski|Dublin|Wytheville|Marion|Abingdon|Bristol|Gate City|Big Stone Gap|Norton|Wise|Jonesville|Pennington Gap|Lebanon|Tazewell|Bluefield|Richlands|Grundy|Clintwood|Pound|Coeburn|St. Paul|Damascus|Chilhowie|Saltville|Marion|Wytheville|Hillsville|Galax|Independence|Sparta|Stuart|Martinsville|Bassett|Rocky Mount|Ferrum|Danville|Chatham|Gretna|Hurt|Altavista|Brookneal|Rustburg|Lynchburg|Appomattox|Farmville|Cumberland|Powhatan|Goochland|Ashland|Hanover|Mechanicsville|Glen Allen|Short Pump|Henrico|Richmond|Midlothian|Chester|Colonial Heights|Hopewell|Petersburg|Emporia|Franklin|Courtland|Windsor|Smithfield|Suffolk|Isle of Wight|Poquoson|Yorktown|Williamsburg|Jamestown|Gloucester|Mathews|Deltaville|Kilmarnock|Warsaw|Tappahannock|King George|Colonial Beach|Dahlgren|Fredericksburg|Spotsylvania|Stafford|King George",
+"Washington":"Seattle|Spokane|Tacoma|Vancouver|Bellevue|Kent|Everett|Renton|Federal Way|Spokane Valley|Yakima|Bellingham|Auburn|Kennewick|Marysville|Pasco|Redmond|Kirkland|Olympia|Pullman|Walla Walla|Wenatchee|Lynnwood|Lakewood|Puyallup|Edmonds|Sumner|Pasco|Richland|West Richland|Kennewick|Sunnyside|Grandview|Prosser|Ellensburg|Moses Lake|Ephrata|Quincy|Othello|Warden|Connell|Colfax|Pullman|Moscow|Clarkston|Walla Walla|Milton-Freewater|Wenatchee|East Wenatchee|Leavenworth|Cashmere|Chelan|Omak|Oroville|Tonasket|Republic|Colville|Deer Park|Cheney|Medical Lake|Airway Heights|Spokane|Coeur d'Alene|Post Falls|Hayden|Sandpoint|Bonners Ferry|Newport|Metaline Falls|Colfax|Dayton|Pomeroy|Clarkston|Asotin|Walla Walla|Yakima|Selah|Wapato|Toppenish|Zillah|Wapato|Goldendale|White Salmon|Hood River|The Dalles|Wenatchee|Omak|Okanogan|Twisp|Winthrop|Brewster|Bridgeport|Long Beach|Ilwaco|Ocean Park|Raymond|South Bend|Aberdeen|Hoquiam|Montesano|Elma|Olympia|Lacey|Tumwater|Shelton|Centralia|Chehalis|Morton|Toledo|Castle Rock|Longview|Kelso|Woodland|Battle Ground|Camas|Washougal|Vancouver|Ridgefield|La Center|Yacolt|Stevenson|White Salmon|Bingen|Vancouver|Kalama|Cathlamet|Ilwaco",
+"West Virginia":"Charleston|Huntington|Morgantown|Parkersburg|Wheeling|Weirton|Fairmont|Martinsburg|Beckley|Clarksburg|South Charleston|St. Albans|Vienna|Bluefield|Bridgeport|Oak Hill|Moundsville|New Martinsville|Elkins|Lewisburg|Hurricane|Teays Valley|Nitro|Dunbar|Cross Lanes|Sissonville|Ripley|Ravenswood|Ripley|Point Pleasant|Gallipolis|Pomeroy|Middleport|Marietta|Vienna|Parkersburg|Belpre|Williamstown|Vienna|Waverly|Spencer|Grantsville|Glenville|Weston|Buckhannon|Elkins|Philippi|Belington|Webster Springs|Summersville|Richwood|Fayetteville|Oak Hill|Beckley|Mount Hope|Sophia|Pineville|Welch|Gary|Iaeger|Man|Logan|Williamson|Matewan|Gilbert|Whitesville|Mullens|Pineville|Hinton|Alderson|White Sulphur Springs|Lewisburg|Union|Peterstown|Princeton|Bluefield|Welch|Marion|Wytheville|Bland|Pearisburg|Narrows|Richlands|Tazewell|Grundy|Clintwood|Wise|Norton|Big Stone Gap|Jonesville|Pennington Gap|Abingdon|Bristol|Damascus|Marion|Galax|Hillsville|Stuart|Martinsville|Bassett|Rocky Mount|Ferrum|Danville|Chatham|Gretna|Keyser|Piedmont|Westernport|Oakland|Grantsville|Romney|Berkeley Springs|Martinsburg|Inwood|Hedgesville|Falling Waters|Spring Mills|Charles Town|Ranson|Harpers Ferry|Shepherdstown|Kearneysville|Halltown",
+"Wisconsin":"Milwaukee|Madison|Green Bay|Kenosha|Racine|Appleton|Sheboygan|Waukesha|Eau Claire|Oshkosh|Janesville|West Allis|La Crosse|Wauwatosa|Fond du Lac|New Berlin|Wausau|Brookfield|Beloit|Superior|Stevens Point|Sun Prairie|New Richmond|Menomonie|River Falls|Hudson|Chippewa Falls|Marshfield|Wisconsin Rapids|Stevens Point|Plover|Waupaca|Clintonville|Shawano|Oconto|Marinette|Peshtigo|Menominee|Sturgeon Bay|Kewaunee|Two Rivers|Manitowoc|Sheboygan|Plymouth|Kiel|New Holstein|Chilton|Brillion|Appleton|Neenah|Menasha|Kaukauna|Little Chute|Kimberly|Hortonville|New London|Waupaca|Weyauwega|Oshkosh|Omro|Winneconne|Berlin|Green Lake|Ripon|Princeton|Montello|Adams|Friendship|Wisconsin Dells|Baraboo|Portage|Columbus|Beaver Dam|Waupun|Fond du Lac|Campbellsport|Kewaskum|West Bend|Hartford|Slinger|Jackson|Germantown|Menomonee Falls|Butler|Sussex|Lannon|Pewaukee|Hartland|Delafield|Oconomowoc|Watertown|Jefferson|Fort Atkinson|Whitewater|Elkhorn|Delavan|Lake Geneva|Burlington|Union Grove|Waterford|Mukwonago|East Troy|Palmyra|Eagle|Wales|Dousman|North Prairie|Milwaukee|West Allis|Wauwatosa|Greenfield|Franklin|Oak Creek|South Milwaukee|Cudahy|St. Francis|Shorewood|Whitefish Bay|Fox Point|Bayside|Mequon|Thiensville|Grafton|Cedarburg|Port Washington|Saukville|Racine|Mount Pleasant|Caledonia|Sturtevant|Union Grove|Kenosha|Pleasant Prairie|Bristol|Salem|Paddock Lake|Twin Lakes|Genoa City",
+"Wyoming":"Cheyenne|Casper|Laramie|Gillette|Rock Springs|Sheridan|Green River|Evanston|Riverton|Jackson|Cody|Rawlins|Lander|Torrington|Powell|Douglas|Worland|Buffalo|Mills|Wheatland|Newcastle|Thermopolis|Kemmerer|Afton|Evanston|Mountain View|Lyman|Fort Bridger|Evanston|Cokeville|Kemmerer|Diamondville|La Barge|Big Piney|Pinedale|Boulder|Marbleton|Jackson|Wilson|Moose|Moran|Dubois|Lander|Riverton|Shoshoni|Thermopolis|Worland|Basin|Greybull|Lovell|Cowley|Byron|Powell|Cody|Meeteetse|Clark|Sheridan|Buffalo|Gillette|Wright|Newcastle|Sundance|Upton|Hulett|Moorcroft|Saratoga|Rawlins|Sinclair|Elk Mountain|Medicine Bow|Hanna|Wheatland|Guernsey|Hartville|Douglas|Glenrock|Casper|Bar Nunn|Mills|Evansville|Cheyenne|Pine Bluffs|Burns|Carpenter|Albin|Laramie|Rock River|Bosler"
+};
+
+const STATE_LIST = Object.keys(US).sort();
+
+/* ============================================================
+   CONSTANTS + HELPERS
+   ============================================================ */
+const KEY = 'guideFormat.v1';
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const uid = () => Math.random().toString(36).slice(2, 9);
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => (
+    {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]
+  ));
+}
+
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 1500);
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+function newChar(){ return { id: uid(), name:'', age:'', appearance:'', profession:'', personality:'' }; }
+function newScene(){ return { id: uid(), dateRaw:'', date:null, time:'', state:'', city:'', cityOther:'' }; }
+function newChapter(){
+  return { id: uid(), title:'', done:false, collapsed:false, scenes:[newScene(), newScene(), newScene()] };
+}
+function defaultState(){
+  return {
+    info: { title:'', genre:'', year:'', synopsis:'', main:[newChar()], support:[newChar()] },
+    chapters: []
+  };
+}
+
+let state = defaultState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    const p = JSON.parse(raw);
+    if(!p || typeof p !== 'object') return;
+    if(!p.info) p.info = defaultState().info;
+    if(!Array.isArray(p.info.main))    p.info.main = [newChar()];
+    if(!Array.isArray(p.info.support)) p.info.support = [newChar()];
+    if(!Array.isArray(p.chapters))     p.chapters = [];
+    p.chapters.forEach(ch => {
+      if(!Array.isArray(ch.scenes)) ch.scenes = [];
+      ch.scenes.forEach(sc => { if(!('cityOther' in sc)) sc.cityOther = ''; });
+      if(typeof ch.collapsed !== 'boolean') ch.collapsed = false;
+      if(typeof ch.done !== 'boolean') ch.done = false;
+    });
+    state = p;
+  }catch(e){ /* keep defaults */ }
+}
+
+let saveTimer;
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 120); }
+
+function setByPath(root, path, value){
+  const parts = path.split('.');
+  let cur = root;
+  for(let i = 0; i < parts.length - 1; i++){
+    cur = Array.isArray(cur) ? cur.find(x => x.id === parts[i]) : cur[parts[i]];
+    if(!cur) return;
+  }
+  cur[parts[parts.length - 1]] = value;
+}
+
+/* ============================================================
+   DATE / TIME
+   ============================================================ */
+function buildDate(m, d, yStr){
+  if(!(m >= 1 && m <= 12)) return null;
+  if(!(d >= 1 && d <= 31)) return null;
+  let year = null;
+  if(yStr){
+    if(yStr.length !== 2 && yStr.length !== 4) return null;
+    year = parseInt(yStr, 10);
+    if(yStr.length === 2) year = 2000 + year;
+    if(year < 1000 || year > 9999) return null;
+  }
+  const testYear = year || 2000;
+  const dt = new Date(testYear, m - 1, d);
+  if(dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+  return { m, d, y: year };
+}
+
+function parseDate(raw){
+  const s = String(raw || '').trim();
+  if(!s) return null;
+  const parts = s.split(/[^0-9]+/).filter(Boolean);
+  if(parts.length === 0) return null;
+  if(parts.length >= 2){
+    return buildDate(parseInt(parts[0], 10), parseInt(parts[1], 10), parts[2] || '');
+  }
+  const dg = parts[0];
+  for(const ml of [2, 1]){
+    for(const dl of [2, 1]){
+      const mS = dg.slice(0, ml);
+      const dS = dg.slice(ml, ml + dl);
+      const yS = dg.slice(ml + dl);
+      if(mS.length < ml || dS.length < dl) continue;
+      if(yS.length !== 0 && yS.length !== 2 && yS.length !== 4) continue;
+      const r = buildDate(parseInt(mS, 10), parseInt(dS, 10), yS);
+      if(r) return r;
+    }
+  }
+  return null;
+}
+
+function dateText(sc){
+  if(!sc.date) return '';
+  const { m, d, y } = sc.date;
+  return MONTHS[m - 1] + ' ' + d + (y ? ', ' + y : '');
+}
+function dayText(sc){
+  if(!sc.date || !sc.date.y) return '';
+  const dt = new Date(sc.date.y, sc.date.m - 1, sc.date.d);
+  return DAYS[dt.getDay()];
+}
+
+function formatTime(raw){
+  const dg = String(raw || '').replace(/\D/g, '').slice(0, 4);
+  if(!dg) return '';
+  if(dg.length <= 2) return dg;
+  let h, m;
+  if(parseInt(dg.slice(0, 2), 10) <= 23){
+    h = dg.slice(0, 2);
+    m = dg.slice(2, 4);
+  }else{
+    h = dg.slice(0, 1);
+    m = dg.slice(1, 3);
+  }
+  if(parseInt(h, 10) > 23) h = '23';
+  let mi = parseInt(m, 10);
+  if(isNaN(mi)) mi = 0;
+  if(mi > 59) mi = 59;
+  if(m.length === 0) return h;
+  if(m.length === 1) return h + ':' + m;
+  return h + ':' + String(mi).padStart(2, '0');
+}
+
+/* ============================================================
+   RENDER — EXPORT 1
+   ============================================================ */
+function charHTML(kind, c, idx){
+  const label = (kind === 'main' ? 'Main' : 'Supporting') + ' ' + (idx + 1);
+  const b = `info.${kind}.${c.id}`;
+  return `
+  <div class="charcard" data-kind="${kind}" data-id="${c.id}">
+    <div class="charcard-head">
+      <span>${label}</span>
+      <button class="btn-xs danger" data-act="del-char" data-kind="${kind}" data-cid="${c.id}">✕</button>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Name</label><input data-bind="${b}.name" value="${esc(c.name)}" placeholder="Name"></div>
+      <div class="field"><label>Age</label><input data-bind="${b}.age" value="${esc(c.age)}" placeholder="Age" inputmode="numeric"></div>
+    </div>
+    <div class="field"><label>Appearance</label><input data-bind="${b}.appearance" value="${esc(c.appearance)}" placeholder="Hair, height, marks…"></div>
+    <div class="field"><label>Profession</label><input data-bind="${b}.profession" value="${esc(c.profession)}" placeholder="Job / role"></div>
+    <div class="field" style="margin-bottom:0;"><label>Personality</label><input data-bind="${b}.personality" value="${esc(c.personality)}" placeholder="Traits, habits…"></div>
+  </div>`;
+}
+
+function renderInfoFields(){
+  $('#f-title').value    = state.info.title || '';
+  $('#f-genre').value    = state.info.genre || '';
+  $('#f-year').value     = state.info.year || '';
+  $('#f-synopsis').value = state.info.synopsis || '';
+}
+
+function renderChars(){
+  $('#mainList').innerHTML    = state.info.main.map((c, i) => charHTML('main', c, i)).join('');
+  $('#supportList').innerHTML = state.info.support.map((c, i) => charHTML('support', c, i)).join('');
+}
+
+/* ============================================================
+   RENDER — EXPORT 2
+   ============================================================ */
+function stateOptions(sel){
+  let out = `<option value="">— State —</option>`;
+  for(const s of STATE_LIST){
+    out += `<option value="${esc(s)}"${s === sel ? ' selected' : ''}>${esc(s)}</option>`;
+  }
+  return out;
+}
+
+function cityOptions(sc){
+  if(!sc.state){
+    return `<option value="">— Select state first —</option><option value="__other__">Other (type below)</option>`;
+  }
+  let out = `<option value="">— City —</option>`;
+  const cities = US[sc.state] || [];
+  for(const c of cities){
+    out += `<option value="${esc(c)}"${c === sc.city ? ' selected' : ''}>${esc(c)}</option>`;
+  }
+  out += `<option value="__other__"${sc.city === '__other__' ? ' selected' : ''}>Other (type below)</option>`;
+  return out;
+}
+
+function sceneHTML(ch, sc, idx){
+  return `
+  <div class="scene" data-chapter="${ch.id}" data-scene="${sc.id}">
+    <div class="scene-head">
+      <span class="scene-num">Scene ${idx + 1}</span>
+      <div class="scene-btns">
+        <button class="btn-xs" data-act="export-scene">Export</button>
+        <button class="btn-xs danger" data-act="del-scene">✕</button>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label>Date</label>
+        <input data-act="date" inputmode="numeric" placeholder="10 9 27" value="${esc(sc.dateRaw)}">
+        <div class="hint">${esc(dateText(sc))}</div>
+      </div>
+      <div class="field">
+        <label>Day</label>
+        <input data-act="day" readonly value="${esc(dayText(sc))}" placeholder="—">
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label>Time (24h)</label>
+        <input data-act="time" inputmode="numeric" placeholder="14:30" value="${esc(sc.time)}">
+      </div>
+      <div class="field">
+        <label>State</label>
+        <select data-act="state">${stateOptions(sc.state)}</select>
+      </div>
+    </div>
+    <div class="field">
+      <label>City</label>
+      <select data-act="city">${cityOptions(sc)}</select>
+    </div>
+    <div class="field" data-role="cityOtherField" style="margin-bottom:0;" ${sc.city === '__other__' ? '' : 'hidden'}>
+      <label>City Name</label>
+      <input data-act="cityOther" value="${esc(sc.cityOther)}" placeholder="Type city name">
+    </div>
+  </div>`;
+}
+
+function chapterHTML(ch, idx){
+  const num = idx + 1;
+  const collapsed = !!ch.collapsed;
+  const badge = ch.done ? '<span class="badge">✓ Done</span>' : '';
+  let body = '';
+  if(!collapsed){
+    body = `
+    <div class="chapter-body">
+      <div class="field">
+        <label>Chapter Title (optional)</label>
+        <input data-bind="chapters.${ch.id}.title" value="${esc(ch.title)}" placeholder="e.g. The Long Road">
+      </div>
+      ${ch.scenes.map((sc, i) => sceneHTML(ch, sc, i)).join('')}
+      <div class="row2">
+        <button data-act="add-scene">+ Add Scene</button>
+        <button data-act="export-chapter">Export Chapter</button>
+      </div>
+    </div>`;
+  }
+  return `
+  <section class="chapter${ch.done ? ' is-done' : ''}" data-id="${ch.id}">
+    <div class="chapter-head">
+      <div class="chapter-label">Chapter ${num} ${badge}</div>
+      <div class="ch-actions">
+        <button class="btn-xs" data-act="${collapsed ? 'expand' : 'done'}">${collapsed ? 'Edit' : 'Done'}</button>
+        <button class="btn-xs danger" data-act="del-chapter">✕</button>
+      </div>
+    </div>
+    ${body}
+  </section>`;
+}
+
+function renderChapters(){
+  const box = $('#chapters');
+  if(state.chapters.length === 0){
+    box.innerHTML = `<div class="empty">No chapters yet.<br>Tap “+ Add Chapter” to begin.</div>`;
+    return;
+  }
+  box.innerHTML = state.chapters.map((ch, i) => chapterHTML(ch, i)).join('');
+}
+
+function refreshChapter(id){
+  const el = document.querySelector(`.chapter[data-id="${id}"]`);
+  const i = state.chapters.findIndex(c => c.id === id);
+  if(el && i >= 0) el.outerHTML = chapterHTML(state.chapters[i], i);
+}
+
+function getChapter(id){ return state.chapters.find(c => c.id === id); }
+function getScene(chId, scId){
+  const c = getChapter(chId);
+  return c ? c.scenes.find(s => s.id === scId) : null;
+}
+
+function locationText(sc){
+  const cityName = sc.city === '__other__' ? (sc.cityOther || 'Other') : sc.city;
+  if(!sc.state && !cityName) return '—';
+  if(cityName && sc.state) return cityName + ', ' + sc.state;
+  return cityName || sc.state || '—';
+}
+
+/* ============================================================
+   EXPORTS
+   ============================================================ */
+function pad2(n){ return String(n).padStart(2, '0'); }
+function datedStamp(){
+  const d = new Date();
+  return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+}
+
+function charBlock(c){
+  return [
+    '  Name: '        + (c.name        || '—'),
+    '  Age: '         + (c.age         || '—'),
+    '  Appearance: '  + (c.appearance  || '—'),
+    '  Profession: '  + (c.profession  || '—'),
+    '  Personality: ' + (c.personality || '—')
+  ].join('\n');
+}
+
+function export1Text(){
+  const i = state.info;
+  const lines = [];
+  lines.push('GUIDE FORMAT — EXPORT 1');
+  lines.push('════════════════════════════');
+  lines.push('');
+  lines.push('TITLE');
+  lines.push('  ' + (i.title || '—'));
+  lines.push('');
+  lines.push('GENRE');
+  lines.push('  ' + (i.genre || '—'));
+  lines.push('');
+  lines.push('YEAR');
+  lines.push('  ' + (i.year || '—'));
+  lines.push('');
+  lines.push('MAIN CHARACTER' + (i.main.length > 1 ? 'S' : ''));
+  if(i.main.length === 0) lines.push('  —');
+  i.main.forEach((c, n) => {
+    if(i.main.length > 1) lines.push('  [' + (n + 1) + ']');
+    lines.push(charBlock(c));
+    lines.push('');
+  });
+  lines.push('SUPPORTING CHARACTER' + (i.support.length > 1 ? 'S' : ''));
+  if(i.support.length === 0) lines.push('  —');
+  i.support.forEach((c, n) => {
+    if(i.support.length > 1) lines.push('  [' + (n + 1) + ']');
+    lines.push(charBlock(c));
+    lines.push('');
+  });
+  lines.push('SYNOPSIS');
+  lines.push('  ' + (i.synopsis || '—'));
+  lines.push('');
+  return lines.join('\n');
+}
+
+function sceneBlock(ch, sc, idx, withHeader){
+  const lines = [];
+  if(withHeader){
+    lines.push('  SCENE ' + (idx + 1));
+  }else{
+    lines.push('SCENE ' + (idx + 1));
+  }
+  const pre = withHeader ? '    ' : '  ';
+  lines.push(pre + 'Date: '     + (dateText(sc) || '—'));
+  lines.push(pre + 'Day: '      + (dayText(sc)  || '—'));
+  lines.push(pre + 'Time: '     + (sc.time      || '—'));
+  lines.push(pre + 'Location: ' + locationText(sc));
+  return lines.join('\n');
+}
+
+function chapterBlock(ch, idx){
+  const num = idx + 1;
+  const lines = [];
+  lines.push('CHAPTER ' + num + (ch.title ? ' — ' + ch.title : ''));
+  lines.push('────────────────────────────');
+  if(ch.scenes.length === 0) lines.push('  (no scenes)');
+  ch.scenes.forEach((sc, i) => {
+    lines.push(sceneBlock(ch, sc, i, true));
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+function export2Text(){
+  const lines = [];
+  lines.push('GUIDE FORMAT — EXPORT 2');
+  lines.push('════════════════════════════');
+  lines.push('');
+  if(state.chapters.length === 0){
+    lines.push('(no chapters yet)');
+  }else{
+    state.chapters.forEach((ch, i) => {
+      lines.push(chapterBlock(ch, i));
+    });
+  }
+  lines.push('');
+  return lines.join('\n');
+}
+
+function exportAllText(){
+  return export1Text() + '\n\n\n' + export2Text();
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+let currentFilename = 'guide-format.txt';
+
+function showExport(title, text, filename){
+  $('#modalTitle').textContent = title;
+  $('#modalText').value = text;
+  currentFilename = filename;
+  $('#modal').classList.add('open');
+}
+
+function closeModal(){ $('#modal').classList.remove('open'); }
+
+async function copyExport(){
+  const ta = $('#modalText');
+  try{
+    await navigator.clipboard.writeText(ta.value);
+    toast('Copied');
+  }catch(e){
+    ta.removeAttribute('readonly');
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    try{ document.execCommand('copy'); toast('Copied'); }
+    catch(err){ toast('Copy failed'); }
+    ta.setAttribute('readonly', 'readonly');
+  }
+}
+
+function downloadExport(){
+  const blob = new Blob([$('#modalText').value], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = currentFilename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 800);
+  toast('Downloaded');
+}
+
+/* ============================================================
+   EVENTS — INPUT
+   ============================================================ */
+document.addEventListener('input', e => {
+  const el = e.target;
+  if(el.dataset.bind){
+    setByPath(state, el.dataset.bind, el.value);
+    scheduleSave();
+    return;
+  }
+  const sceneEl = el.closest('.scene');
+  if(!sceneEl) return;
+  const sc = getScene(sceneEl.dataset.chapter, sceneEl.dataset.scene);
+  if(!sc) return;
+  const act = el.dataset.act;
+  if(act === 'date'){
+    sc.dateRaw = el.value;
+    sc.date = parseDate(el.value);
+    sceneEl.querySelector('.hint').textContent = dateText(sc);
+    const dayInput = sceneEl.querySelector('[data-act="day"]');
+    if(dayInput) dayInput.value = dayText(sc);
+    scheduleSave();
+    return;
+  }
+  if(act === 'time'){
+    const formatted = formatTime(el.value);
+    if(formatted !== el.value){
+      el.value = formatted;
+      try{ el.setSelectionRange(formatted.length, formatted.length); }catch(err){}
+    }
+    sc.time = formatted;
+    scheduleSave();
+    return;
+  }
+  if(act === 'cityOther'){
+    sc.cityOther = el.value;
+    scheduleSave();
+  }
+});
+
+/* ============================================================
+   EVENTS — CHANGE (selects)
+   ============================================================ */
+document.addEventListener('change', e => {
+  const el = e.target;
+  const sceneEl = el.closest('.scene');
+  if(!sceneEl) return;
+  const chId = sceneEl.dataset.chapter;
+  const sc = getScene(chId, sceneEl.dataset.scene);
+  if(!sc) return;
+  if(el.dataset.act === 'state'){
+    sc.state = el.value;
+    sc.city = '';
+    sc.cityOther = '';
+    refreshChapter(chId);
+    scheduleSave();
+    return;
+  }
+  if(el.dataset.act === 'city'){
+    sc.city = el.value;
+    const otherField = sceneEl.querySelector('[data-role="cityOtherField"]');
+    if(otherField) otherField.hidden = (el.value !== '__other__');
+    if(el.value !== '__other__') sc.cityOther = '';
+    scheduleSave();
+  }
+});
+
+/* ============================================================
+   EVENTS — CLICK
+   ============================================================ */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if(!btn) return;
+
+  if(btn.dataset.export){
+    const which = btn.dataset.export;
+    if(which === 'all'){
+      showExport('Export All', exportAllText(), 'guide-format-all-' + datedStamp() + '.txt');
+    }else if(which === '1'){
+      showExport('Export 1', export1Text(), 'guide-format-export-1-' + datedStamp() + '.txt');
+    }else{
+      showExport('Export 2', export2Text(), 'guide-format-export-2-' + datedStamp() + '.txt');
+    }
+    return;
+  }
+
+  if(btn.id === 'modalClose'){ closeModal(); return; }
+  if(btn.id === 'modalCopy'){ copyExport(); return; }
+  if(btn.id === 'modalDownload'){ downloadExport(); return; }
+
+  if(btn.id === 'add-chapter'){
+    const ch = newChapter();
+    state.chapters.push(ch);
+    renderChapters();
+    scheduleSave();
+    requestAnimationFrame(() => {
+      const el = document.querySelector(`.chapter[data-id="${ch.id}"]`);
+      if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+    return;
+  }
+
+  if(btn.id === 'add-main'){
+    state.info.main.push(newChar());
+    renderChars();
+    scheduleSave();
+    return;
+  }
+  if(btn.id === 'add-support'){
+    state.info.support.push(newChar());
+    renderChars();
+    scheduleSave();
+    return;
+  }
+
+  const act = btn.dataset.act;
+  if(!act) return;
+
+  if(act === 'del-char'){
+    const kind = btn.dataset.kind;
+    const cid  = btn.dataset.cid;
+    state.info[kind] = state.info[kind].filter(c => c.id !== cid);
+    renderChars();
+    scheduleSave();
+    return;
+  }
+
+  const chapterEl = btn.closest('.chapter');
+  if(!chapterEl) return;
+  const chId = chapterEl.dataset.id;
+  const ch = getChapter(chId);
+  if(!ch) return;
+  const idx = state.chapters.indexOf(ch);
+
+  if(act === 'done'){
+    ch.done = true;
+    ch.collapsed = true;
+    refreshChapter(chId);
+    scheduleSave();
+    return;
+  }
+
+  if(act === 'expand'){
+    ch.collapsed = false;
+    refreshChapter(chId);
+    scheduleSave();
+    return;
+  }
+
+  if(act === 'del-chapter'){
+    if(confirm('Delete Chapter ' + (idx + 1) + ' and all its scenes?')){
+      state.chapters.splice(idx, 1);
+      renderChapters();
+      scheduleSave();
+    }
+    return;
+  }
+
+  if(act === 'add-scene'){
+    ch.scenes.push(newScene());
+    refreshChapter(chId);
+    scheduleSave();
+    return;
+  }
+
+  if(act === 'export-chapter'){
+    const text = 'GUIDE FORMAT — CHAPTER EXPORT\n════════════════════════════\n\n'
+               + chapterBlock(ch, idx) + '\n';
+    showExport('Chapter ' + (idx + 1), text,
+      'chapter-' + (idx + 1) + '-' + datedStamp() + '.txt');
+    return;
+  }
+
+  if(act === 'export-scene' || act === 'del-scene'){
+    const sceneEl = btn.closest('.scene');
+    if(!sceneEl) return;
+    const scId = sceneEl.dataset.scene;
+    const sIdx = ch.scenes.findIndex(s => s.id === scId);
+    if(sIdx < 0) return;
+
+    if(act === 'del-scene'){
+      if(confirm('Delete Scene ' + (sIdx + 1) + '?')){
+        ch.scenes.splice(sIdx, 1);
+        refreshChapter(chId);
+        scheduleSave();
+      }
+      return;
+    }
+
+    const sc = ch.scenes[sIdx];
+    const text = 'GUIDE FORMAT — SCENE EXPORT\n════════════════════════════\n\n'
+               + 'CHAPTER ' + (idx + 1) + (ch.title ? ' — ' + ch.title : '') + '\n'
+               + sceneBlock(ch, sc, sIdx, false) + '\n';
+    showExport('Chapter ' + (idx + 1) + ' · Scene ' + (sIdx + 1), text,
+      'chapter-' + (idx + 1) + '-scene-' + (sIdx + 1) + '-' + datedStamp() + '.txt');
+    return;
+  }
+});
+
+$('#modal').addEventListener('click', e => {
+  if(e.target.id === 'modal') closeModal();
+});
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+loadState();
+renderInfoFields();
+renderChars();
+renderChapters();
+
+window.addEventListener('pagehide', save);
+window.addEventListener('beforeunload', save);
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden) save();
+});
+</script>
+</body>
+</html>
