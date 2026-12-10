@@ -238,7 +238,7 @@
 
 <script>
 /* ============================================================
-   US STATES + CITIES (Full Database)
+   US STATES + CITIES
    ============================================================ */
 const US = {
 "Alabama":"Birmingham|Montgomery|Mobile|Huntsville|Tuscaloosa|Hoover|Dothan|Auburn|Decatur|Madison|Florence|Gadsden|Vestavia Hills|Phenix City|Prattville|Homewood|Bessemer|Alabaster|Opelika|Enterprise|Athens|Anniston|Daphne|Fairhope|Foley|Gulf Shores|Orange Beach|Troy|Ozark|Selma|Demopolis|Talladega|Sylacauga|Alexander City|Cullman|Jasper|Pell City|Trussville|Helena|Chelsea|Calera|Moody|Leeds|Irondale|Mountain Brook|Gardendale|Fultondale|Hueytown|Pleasant Grove|Saraland|Spanish Fort|Bay Minette|Monroeville|Brewton|Andalusia|Opp|Eufaula|Tuskegee|Tuscumbia|Sheffield|Muscle Shoals|Russellville|Winfield|Hamilton|Haleyville|Oneonta|Fort Payne|Scottsboro|Albertville|Boaz|Arab|Guntersville|Attalla|Clanton|Greenville|Evergreen|Jackson|Thomasville|Camden|Linden|Marion|Uniontown|Livingston|York|Aliceville|Ashland|Roanoke|Wedowee|Dadeville|Tallassee|Wetumpka|Millbrook|Elmore|Centre|Rainsville|Hanceville|Warrior|Pinson|Clay|Argo|Springville|Odenville|Margaret|Ashville|Cleveland|Blountsville|Snead|Susan Moore|Holly Pond|Good Hope",
@@ -299,7 +299,7 @@ const STATE_LIST = Object.keys(US).sort();
 /* ============================================================
    CONSTANTS + HELPERS
    ============================================================ */
-const KEY = 'guideFormat.v2'; // Updated key to support multiple stories
+const KEY = 'guideFormat.v2'; 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
@@ -325,7 +325,7 @@ function toast(msg){
    STATE & STORY MANAGEMENT
    ============================================================ */
 function newChar(){ return { id: uid(), name:'', age:'', appearance:'', profession:'', personality:'' }; }
-function newScene(){ return { id: uid(), dateRaw:'', date:null, time:'', state:'', city:'', cityOther:'' }; }
+function newScene(){ return { id: uid(), dateRaw:'', date:null, time:'', state:'', city:'', cityOther:'', description:'' }; }
 function newChapter(){
   return { id: uid(), title:'', done:false, collapsed:false, scenes:[newScene(), newScene(), newScene()] };
 }
@@ -336,9 +336,9 @@ function defaultState(){
   };
 }
 
-let stories = {};   // Holds all stories: { id: { id, name, data } }
-let currentId = ''; // The ID of the active story
-let state = defaultState(); // The active story's data
+let stories = {};   
+let currentId = ''; 
+let state = defaultState(); 
 
 function loadLibrary(){
   try{
@@ -349,12 +349,23 @@ function loadLibrary(){
         stories = parsed.stories;
         currentId = parsed.currentId;
         state = stories[currentId].data;
+        
+        Object.values(stories).forEach(story => {
+          if(story.data && Array.isArray(story.data.chapters)) {
+            story.data.chapters.forEach(ch => {
+              if(Array.isArray(ch.scenes)) {
+                ch.scenes.forEach(sc => {
+                  if(!('description' in sc)) sc.description = '';
+                });
+              }
+            });
+          }
+        });
         return;
       }
     }
   }catch(e){}
   
-  // Fallback: Create first story if none exists
   const newId = uid();
   const initialTitle = 'Untitled Story';
   stories[newId] = { id: newId, name: initialTitle, data: defaultState() };
@@ -366,7 +377,6 @@ function loadLibrary(){
 let saveTimer;
 function saveLibrary(){
   try{
-    // Sync the current story's title into its library name for easy identification
     stories[currentId].name = state.info.title || 'Untitled Story';
     localStorage.setItem(KEY, JSON.stringify({ stories, currentId }));
   }catch(e){}
@@ -400,6 +410,37 @@ function buildDate(m, d, yStr){
   const dt = new Date(testYear, m - 1, d);
   if(dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
   return { m, d, y: year };
+}
+
+function formatDateInput(val) {
+  let dg = val.replace(/[^0-9]/g, '');
+  if (!dg) return '';
+  
+  if (dg.length <= 2) return dg;
+  
+  let m = dg.slice(0, 2);
+  let rest = dg.slice(2);
+  
+  if (parseInt(m, 10) > 12) {
+    m = dg.slice(0, 1);
+    rest = dg.slice(1);
+  }
+  
+  if (!rest) return m;
+  
+  let d = rest.slice(0, 2);
+  let y = rest.slice(2);
+  
+  if (d.length === 2 && parseInt(d, 10) > 31) {
+    d = d.slice(0, 1);
+    y = rest.slice(1);
+  }
+  
+  let out = m + ' ' + d;
+  if (y.length > 0) {
+    out += ' ' + y.slice(0, 4);
+  }
+  return out;
 }
 
 function parseDate(raw){
@@ -548,9 +589,13 @@ function sceneHTML(ch, sc, idx){
       <label>City</label>
       <select data-act="city">${cityOptions(sc)}</select>
     </div>
-    <div class="field" data-role="cityOtherField" style="margin-bottom:0;" ${sc.city === '__other__' ? '' : 'hidden'}>
+    <div class="field" data-role="cityOtherField" style="margin-bottom:10px;" ${sc.city === '__other__' ? '' : 'hidden'}>
       <label>City Name</label>
       <input data-act="cityOther" value="${esc(sc.cityOther)}" placeholder="Type city name">
+    </div>
+    <div class="field" style="margin-bottom:0;">
+      <label>Description</label>
+      <textarea data-act="description" placeholder="Describe or narrate this scene...">${esc(sc.description)}</textarea>
     </div>
   </div>`;
 }
@@ -634,7 +679,6 @@ function renderStoryLibrary(){
     div.className = 'story-item';
     const isActive = story.id === currentId;
     
-    // Count chapters and scenes
     const chCount = story.data.chapters ? story.data.chapters.length : 0;
     const scCount = story.data.chapters ? story.data.chapters.reduce((acc, ch) => acc + ch.scenes.length, 0) : 0;
     
@@ -715,6 +759,14 @@ function sceneBlock(ch, sc, idx, withHeader){
   lines.push(pre + 'Day: '      + (dayText(sc)  || '—'));
   lines.push(pre + 'Time: '     + (sc.time      || '—'));
   lines.push(pre + 'Location: ' + locationText(sc));
+  
+  if (sc.description) {
+    lines.push(pre + 'Description:');
+    lines.push(sc.description.split('\n').map(line => pre + '  ' + line).join('\n'));
+  } else {
+    lines.push(pre + 'Description: —');
+  }
+  
   return lines.join('\n');
 }
 
@@ -800,12 +852,11 @@ document.addEventListener('input', e => {
   if(el.dataset.bind){
     setByPath(state, el.dataset.bind, el.value);
     
-    // Keep global story title and field title in sync
     if (el.dataset.bind === 'info.title') {
       $('#global-story-title').value = el.value;
       $('#f-title').value = el.value;
       stories[currentId].name = el.value || 'Untitled Story';
-      renderStoryLibrary(); // Update list name live
+      renderStoryLibrary();
     }
     
     scheduleSave();
@@ -818,21 +869,10 @@ document.addEventListener('input', e => {
   const act = el.dataset.act;
   
   if(act === 'date'){
-    let val = el.value.replace(/[^0-9]/g, '');
-    
-    // Auto-format spacing as user types (e.g. 111226 -> 11 12 26)
-    let formatted = '';
-    if (val.length > 0) formatted += val.slice(0, 2);
-    if (val.length > 2) formatted += ' ' + val.slice(2, 4);
-    if (val.length > 4) formatted += ' ' + val.slice(4, 8);
-
-    // Only re-format if the user is not actively deleting
-    if (e.inputType !== 'deleteContentBackward' && e.inputType !== 'deleteContentForward') {
-        if (val.length > 2 && el.value !== formatted) {
-            el.value = formatted;
-        }
+    const formatted = formatDateInput(el.value);
+    if (el.value !== formatted) {
+        el.value = formatted;
     }
-
     sc.dateRaw = el.value;
     sc.date = parseDate(el.value);
     sceneEl.querySelector('.hint').textContent = dateText(sc);
@@ -854,6 +894,10 @@ document.addEventListener('input', e => {
   }
   if(act === 'cityOther'){
     sc.cityOther = el.value;
+    scheduleSave();
+  }
+  if(act === 'description'){
+    sc.description = el.value;
     scheduleSave();
   }
 });
@@ -892,7 +936,6 @@ document.addEventListener('click', e => {
   const btn = e.target.closest('button');
   if(!btn) return;
 
-  // --- STORY MANAGER ---
   if (btn.id === 'btn-save-now') {
     saveLibrary();
     toast('Library Saved');
@@ -921,7 +964,6 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Story list item click to switch
   if (btn.classList.contains('story-item-title')) {
     const sid = btn.dataset.storyId;
     if (sid && sid !== currentId) {
@@ -936,7 +978,6 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // Delete story
   if (btn.dataset.delStory) {
     const sid = btn.dataset.delStory;
     if (sid === currentId) return;
@@ -949,7 +990,6 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // --- EXPORTS ---
   if(btn.dataset.export){
     const which = btn.dataset.export;
     if(which === 'all'){
@@ -966,7 +1006,6 @@ document.addEventListener('click', e => {
   if(btn.id === 'modalCopy'){ copyExport(); return; }
   if(btn.id === 'modalDownload'){ downloadExport(); return; }
 
-  // --- CHAPTERS ---
   if(btn.id === 'add-chapter'){
     const ch = newChapter();
     state.chapters.push(ch);
@@ -979,7 +1018,6 @@ document.addEventListener('click', e => {
     return;
   }
 
-  // --- CHARACTERS ---
   if(btn.id === 'add-main'){
     state.info.main.push(newChar());
     renderChars();
