@@ -30,6 +30,7 @@
   header{padding:26px 0 14px;text-align:center;}
   h1{font-family:Georgia,"Times New Roman",serif;font-size:24px;letter-spacing:.24em;margin:0;font-weight:700;text-transform:uppercase;}
   .sub{margin:7px 0 0;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-soft);}
+  
   button{
     font-family:inherit;font-size:11.5px;letter-spacing:.10em;text-transform:uppercase;
     border:1px solid #b9a887;background:#f0e7d5;color:#4a3f2e;
@@ -41,6 +42,61 @@
   button.danger{color:var(--danger);border-color:#cfa896;}
   button.ghost{background:transparent;}
   .btn-xs{font-size:10px;padding:6px 9px;border-radius:7px;letter-spacing:.06em;}
+  
+  /* STORY SYSTEM */
+  .story-title-bar{
+    margin-bottom:10px;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:12px 14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .story-title-bar span{
+    font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;white-space:nowrap;
+  }
+  .story-title-bar input{
+    background:transparent;
+    border:none;
+    border-bottom:1px dashed var(--line);
+    border-radius:0;
+    padding:4px 0;
+    font-family:Georgia, serif;
+    font-size:16px;
+    font-weight:700;
+    color:var(--ink);
+    width:100%;
+    outline:none;
+  }
+  .story-title-bar input:focus{
+    background:transparent;
+    border-bottom:1px solid var(--accent);
+  }
+  .story-manager-bar{
+    display:flex;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .story-manager-bar button{
+    flex:1;
+    font-size:10px;
+    padding:8px;
+    background:#e9ddc5;
+  }
+  .story-manager-bar button.active{
+    background:#d9c8a6;
+    border-color:#a89168;
+  }
+  .story-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+  .story-item{
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--inner);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;
+  }
+  .story-item-title{font-size:14px;font-weight:600;color:var(--ink);flex:1;cursor:pointer;}
+  .story-item-title small{display:block;font-size:10px;color:var(--ink-soft);font-weight:400;margin-top:2px;}
+
   .export-bar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px;}
   .export-bar button{background:#e9ddc5;font-size:10.5px;padding:11px 4px;letter-spacing:.06em;}
   .export-bar button.primary{background:#d9c8a6;border-color:#a89168;color:#3b3222;}
@@ -114,6 +170,17 @@
     <p class="sub">Story Guide</p>
   </header>
 
+  <div class="story-title-bar">
+    <span>Story:</span>
+    <input id="global-story-title" placeholder="Enter story title..." data-bind="info.title">
+    <button id="btn-save-now" class="btn-xs" style="background:#d9c8a6;border-color:#a89168;color:#3b3222;">Save</button>
+  </div>
+
+  <div class="story-manager-bar">
+    <button id="btn-new-story">+ New Story</button>
+    <button id="btn-manage-stories">Switch / Manage</button>
+  </div>
+
   <div class="export-bar">
     <button class="primary" data-export="all">Export All</button>
     <button data-export="1">Export 1</button>
@@ -143,6 +210,7 @@
   <button class="add-chapter" id="add-chapter">+ Add Chapter</button>
 </div>
 
+<!-- EXPORT MODAL -->
 <div class="modal" id="modal">
   <div class="modal-inner">
     <p class="modal-title" id="modalTitle">Export</p>
@@ -155,11 +223,22 @@
   </div>
 </div>
 
+<!-- MANAGE STORIES MODAL -->
+<div class="modal" id="storyModal">
+  <div class="modal-inner" style="max-height:70vh;">
+    <p class="modal-title">Your Stories</p>
+    <div id="storyList" class="story-list" style="overflow-y:auto; margin-bottom:14px; padding-right:4px;">
+      <!-- Populated by JS -->
+    </div>
+    <button id="storyModalClose" style="width:100%; padding:12px;">Close</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 /* ============================================================
-   US STATES + CITIES
+   US STATES + CITIES (Full Database)
    ============================================================ */
 const US = {
 "Alabama":"Birmingham|Montgomery|Mobile|Huntsville|Tuscaloosa|Hoover|Dothan|Auburn|Decatur|Madison|Florence|Gadsden|Vestavia Hills|Phenix City|Prattville|Homewood|Bessemer|Alabaster|Opelika|Enterprise|Athens|Anniston|Daphne|Fairhope|Foley|Gulf Shores|Orange Beach|Troy|Ozark|Selma|Demopolis|Talladega|Sylacauga|Alexander City|Cullman|Jasper|Pell City|Trussville|Helena|Chelsea|Calera|Moody|Leeds|Irondale|Mountain Brook|Gardendale|Fultondale|Hueytown|Pleasant Grove|Saraland|Spanish Fort|Bay Minette|Monroeville|Brewton|Andalusia|Opp|Eufaula|Tuskegee|Tuscumbia|Sheffield|Muscle Shoals|Russellville|Winfield|Hamilton|Haleyville|Oneonta|Fort Payne|Scottsboro|Albertville|Boaz|Arab|Guntersville|Attalla|Clanton|Greenville|Evergreen|Jackson|Thomasville|Camden|Linden|Marion|Uniontown|Livingston|York|Aliceville|Ashland|Roanoke|Wedowee|Dadeville|Tallassee|Wetumpka|Millbrook|Elmore|Centre|Rainsville|Hanceville|Warrior|Pinson|Clay|Argo|Springville|Odenville|Margaret|Ashville|Cleveland|Blountsville|Snead|Susan Moore|Holly Pond|Good Hope",
@@ -220,7 +299,7 @@ const STATE_LIST = Object.keys(US).sort();
 /* ============================================================
    CONSTANTS + HELPERS
    ============================================================ */
-const KEY = 'guideFormat.v1';
+const KEY = 'guideFormat.v2'; // Updated key to support multiple stories
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
@@ -243,7 +322,7 @@ function toast(msg){
 }
 
 /* ============================================================
-   STATE
+   STATE & STORY MANAGEMENT
    ============================================================ */
 function newChar(){ return { id: uid(), name:'', age:'', appearance:'', profession:'', personality:'' }; }
 function newScene(){ return { id: uid(), dateRaw:'', date:null, time:'', state:'', city:'', cityOther:'' }; }
@@ -252,36 +331,47 @@ function newChapter(){
 }
 function defaultState(){
   return {
-    info: { title:'', genre:'', year:'', synopsis:'', main:[newChar()], support:[newChar()] },
+    info: { title:'Untitled Story', genre:'', year:'', synopsis:'', main:[newChar()], support:[newChar()] },
     chapters: []
   };
 }
 
-let state = defaultState();
+let stories = {};   // Holds all stories: { id: { id, name, data } }
+let currentId = ''; // The ID of the active story
+let state = defaultState(); // The active story's data
 
-function loadState(){
+function loadLibrary(){
   try{
     const raw = localStorage.getItem(KEY);
-    if(!raw) return;
-    const p = JSON.parse(raw);
-    if(!p || typeof p !== 'object') return;
-    if(!p.info) p.info = defaultState().info;
-    if(!Array.isArray(p.info.main))    p.info.main = [newChar()];
-    if(!Array.isArray(p.info.support)) p.info.support = [newChar()];
-    if(!Array.isArray(p.chapters))     p.chapters = [];
-    p.chapters.forEach(ch => {
-      if(!Array.isArray(ch.scenes)) ch.scenes = [];
-      ch.scenes.forEach(sc => { if(!('cityOther' in sc)) sc.cityOther = ''; });
-      if(typeof ch.collapsed !== 'boolean') ch.collapsed = false;
-      if(typeof ch.done !== 'boolean') ch.done = false;
-    });
-    state = p;
-  }catch(e){ /* keep defaults */ }
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && parsed.stories && parsed.currentId){
+        stories = parsed.stories;
+        currentId = parsed.currentId;
+        state = stories[currentId].data;
+        return;
+      }
+    }
+  }catch(e){}
+  
+  // Fallback: Create first story if none exists
+  const newId = uid();
+  const initialTitle = 'Untitled Story';
+  stories[newId] = { id: newId, name: initialTitle, data: defaultState() };
+  currentId = newId;
+  state = stories[currentId].data;
+  saveLibrary();
 }
 
 let saveTimer;
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
-function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 120); }
+function saveLibrary(){
+  try{
+    // Sync the current story's title into its library name for easy identification
+    stories[currentId].name = state.info.title || 'Untitled Story';
+    localStorage.setItem(KEY, JSON.stringify({ stories, currentId }));
+  }catch(e){}
+}
+function scheduleSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveLibrary, 120); }
 
 function setByPath(root, path, value){
   const parts = path.split('.');
@@ -368,7 +458,7 @@ function formatTime(raw){
 }
 
 /* ============================================================
-   RENDER — EXPORT 1
+   RENDER
    ============================================================ */
 function charHTML(kind, c, idx){
   const label = (kind === 'main' ? 'Main' : 'Supporting') + ' ' + (idx + 1);
@@ -390,6 +480,7 @@ function charHTML(kind, c, idx){
 }
 
 function renderInfoFields(){
+  $('#global-story-title').value = state.info.title || '';
   $('#f-title').value    = state.info.title || '';
   $('#f-genre').value    = state.info.genre || '';
   $('#f-year').value     = state.info.year || '';
@@ -401,9 +492,6 @@ function renderChars(){
   $('#supportList').innerHTML = state.info.support.map((c, i) => charHTML('support', c, i)).join('');
 }
 
-/* ============================================================
-   RENDER — EXPORT 2
-   ============================================================ */
 function stateOptions(sel){
   let out = `<option value="">— State —</option>`;
   for(const s of STATE_LIST){
@@ -417,7 +505,6 @@ function cityOptions(sc){
     return `<option value="">— Select state first —</option><option value="__other__">Other (type below)</option>`;
   }
   let out = `<option value="">— City —</option>`;
-  // Splitting the string into an array of cities here:
   const cities = (US[sc.state] || '').split('|'); 
   for(const c of cities){
     out += `<option value="${esc(c)}"${c === sc.city ? ' selected' : ''}>${esc(c)}</option>`;
@@ -509,6 +596,13 @@ function renderChapters(){
   box.innerHTML = state.chapters.map((ch, i) => chapterHTML(ch, i)).join('');
 }
 
+function renderAll(){
+  renderInfoFields();
+  renderChars();
+  renderChapters();
+  renderStoryLibrary();
+}
+
 function refreshChapter(id){
   const el = document.querySelector(`.chapter[data-id="${id}"]`);
   const i = state.chapters.findIndex(c => c.id === id);
@@ -526,6 +620,33 @@ function locationText(sc){
   if(!sc.state && !cityName) return '—';
   if(cityName && sc.state) return cityName + ', ' + sc.state;
   return cityName || sc.state || '—';
+}
+
+/* ============================================================
+   STORY LIBRARY UI
+   ============================================================ */
+function renderStoryLibrary(){
+  const list = $('#storyList');
+  list.innerHTML = '';
+  
+  Object.values(stories).forEach(story => {
+    const div = document.createElement('div');
+    div.className = 'story-item';
+    const isActive = story.id === currentId;
+    
+    // Count chapters and scenes
+    const chCount = story.data.chapters ? story.data.chapters.length : 0;
+    const scCount = story.data.chapters ? story.data.chapters.reduce((acc, ch) => acc + ch.scenes.length, 0) : 0;
+    
+    div.innerHTML = `
+      <div class="story-item-title" data-story-id="${story.id}">
+        ${esc(story.name || 'Untitled Story')}
+        <small>${chCount} Chapters · ${scCount} Scenes ${isActive ? '· (Active)' : ''}</small>
+      </div>
+      ${!isActive ? `<button class="btn-xs danger" data-del-story="${story.id}">✕</button>` : ''}
+    `;
+    list.appendChild(div);
+  });
 }
 
 /* ============================================================
@@ -678,6 +799,15 @@ document.addEventListener('input', e => {
   const el = e.target;
   if(el.dataset.bind){
     setByPath(state, el.dataset.bind, el.value);
+    
+    // Keep global story title and field title in sync
+    if (el.dataset.bind === 'info.title') {
+      $('#global-story-title').value = el.value;
+      $('#f-title').value = el.value;
+      stories[currentId].name = el.value || 'Untitled Story';
+      renderStoryLibrary(); // Update list name live
+    }
+    
     scheduleSave();
     return;
   }
@@ -762,6 +892,64 @@ document.addEventListener('click', e => {
   const btn = e.target.closest('button');
   if(!btn) return;
 
+  // --- STORY MANAGER ---
+  if (btn.id === 'btn-save-now') {
+    saveLibrary();
+    toast('Library Saved');
+    return;
+  }
+  
+  if (btn.id === 'btn-new-story') {
+    const newId = uid();
+    stories[newId] = { id: newId, name: 'Untitled Story', data: defaultState() };
+    currentId = newId;
+    state = stories[currentId].data;
+    saveLibrary();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast('New Story Added');
+    return;
+  }
+  
+  if (btn.id === 'btn-manage-stories') {
+    renderStoryLibrary();
+    $('#storyModal').classList.add('open');
+    return;
+  }
+  if (btn.id === 'storyModalClose') {
+    $('#storyModal').classList.remove('open');
+    return;
+  }
+
+  // Story list item click to switch
+  if (btn.classList.contains('story-item-title')) {
+    const sid = btn.dataset.storyId;
+    if (sid && sid !== currentId) {
+      currentId = sid;
+      state = stories[currentId].data;
+      saveLibrary();
+      renderAll();
+      $('#storyModal').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast('Switched Story');
+    }
+    return;
+  }
+
+  // Delete story
+  if (btn.dataset.delStory) {
+    const sid = btn.dataset.delStory;
+    if (sid === currentId) return;
+    if (confirm('Delete "' + stories[sid].name + '"? This cannot be undone.')) {
+      delete stories[sid];
+      saveLibrary();
+      renderStoryLibrary();
+      toast('Story Deleted');
+    }
+    return;
+  }
+
+  // --- EXPORTS ---
   if(btn.dataset.export){
     const which = btn.dataset.export;
     if(which === 'all'){
@@ -778,6 +966,7 @@ document.addEventListener('click', e => {
   if(btn.id === 'modalCopy'){ copyExport(); return; }
   if(btn.id === 'modalDownload'){ downloadExport(); return; }
 
+  // --- CHAPTERS ---
   if(btn.id === 'add-chapter'){
     const ch = newChapter();
     state.chapters.push(ch);
@@ -790,6 +979,7 @@ document.addEventListener('click', e => {
     return;
   }
 
+  // --- CHARACTERS ---
   if(btn.id === 'add-main'){
     state.info.main.push(newChar());
     renderChars();
@@ -890,19 +1080,20 @@ document.addEventListener('click', e => {
 $('#modal').addEventListener('click', e => {
   if(e.target.id === 'modal') closeModal();
 });
+$('#storyModal').addEventListener('click', e => {
+  if(e.target.id === 'storyModal') $('#storyModal').classList.remove('open');
+});
 
 /* ============================================================
    BOOT
    ============================================================ */
-loadState();
-renderInfoFields();
-renderChars();
-renderChapters();
+loadLibrary();
+renderAll();
 
-window.addEventListener('pagehide', save);
-window.addEventListener('beforeunload', save);
+window.addEventListener('pagehide', saveLibrary);
+window.addEventListener('beforeunload', saveLibrary);
 document.addEventListener('visibilitychange', () => {
-  if(document.hidden) save();
+  if(document.hidden) saveLibrary();
 });
 </script>
 </body>
