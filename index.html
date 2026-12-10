@@ -933,9 +933,26 @@ document.addEventListener('change', e => {
    EVENTS — CLICK
    ============================================================ */
 document.addEventListener('click', e => {
-  const btn = e.target.closest('button');
-  if(!btn) return;
+  // 1. Handle story title click FIRST (it's a div, not a button)
+  const storyTitleEl = e.target.closest('.story-item-title');
+  if (storyTitleEl) {
+    const sid = storyTitleEl.dataset.storyId;
+    if (sid && sid !== currentId) {
+      currentId = sid;
+      state = stories[currentId].data;
+      saveLibrary();
+      renderAll();
+      $('#storyModal').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast('Switched Story');
+    }
+    return;
+  }
 
+  const btn = e.target.closest('button');
+  if (!btn) return;
+
+  // --- STORY MANAGER ---
   if (btn.id === 'btn-save-now') {
     saveLibrary();
     toast('Library Saved');
@@ -964,20 +981,7 @@ document.addEventListener('click', e => {
     return;
   }
 
-  if (btn.classList.contains('story-item-title')) {
-    const sid = btn.dataset.storyId;
-    if (sid && sid !== currentId) {
-      currentId = sid;
-      state = stories[currentId].data;
-      saveLibrary();
-      renderAll();
-      $('#storyModal').classList.remove('open');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      toast('Switched Story');
-    }
-    return;
-  }
-
+  // Delete story
   if (btn.dataset.delStory) {
     const sid = btn.dataset.delStory;
     if (sid === currentId) return;
@@ -990,6 +994,7 @@ document.addEventListener('click', e => {
     return;
   }
 
+  // --- EXPORTS ---
   if(btn.dataset.export){
     const which = btn.dataset.export;
     if(which === 'all'){
@@ -1006,6 +1011,7 @@ document.addEventListener('click', e => {
   if(btn.id === 'modalCopy'){ copyExport(); return; }
   if(btn.id === 'modalDownload'){ downloadExport(); return; }
 
+  // --- CHAPTERS ---
   if(btn.id === 'add-chapter'){
     const ch = newChapter();
     state.chapters.push(ch);
@@ -1018,6 +1024,7 @@ document.addEventListener('click', e => {
     return;
   }
 
+  // --- CHARACTERS ---
   if(btn.id === 'add-main'){
     state.info.main.push(newChar());
     renderChars();
